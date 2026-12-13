@@ -1,3 +1,4 @@
+<!-- ha-marketplace:exclude-start -->
 [![My Home Assistant](https://img.shields.io/badge/Home%20Assistant-%2341BDF5.svg?style=flat&logo=home-assistant&label=My)](https://my.home-assistant.io/redirect/hacs_repository/?owner=EuleMitKeule&repository=device-tools&category=integration)
 
 ![GitHub License](https://img.shields.io/github/license/eulemitkeule/device-tools)
@@ -7,6 +8,7 @@
 [![Code Quality](https://github.com/EuleMitKeule/device-tools/actions/workflows/quality.yml/badge.svg)](https://github.com/EuleMitKeule/device-tools/actions/workflows/quality.yml)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=EuleMitKeule_device-tools&metric=bugs)](https://sonarcloud.io/summary/new_code?id=EuleMitKeule_device-tools)
 [![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=EuleMitKeule_device-tools&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=EuleMitKeule_device-tools)
+<!-- ha-marketplace:exclude-end -->
 
 # Device Tools for Home Assistant
 
@@ -31,12 +33,14 @@ Home Assistant 2026.9 or newer.
 
 ## Installation
 
+<!-- ha-marketplace:exclude-start -->
 Click the badge at the top of this page, or add the repository by hand:
 
 * **Home Assistant 2026.11 or newer**: open **Settings → Marketplace**, click **Add from link**, enter `EuleMitKeule/device-tools` and install *Device Tools*.
-* **Older versions**: install [HACS](https://hacs.xyz/), open its menu (⋮) in the top right corner, choose **Custom repositories** and add `https://github.com/EuleMitKeule/device-tools` with the type *Integration*. Then download *Device Tools* in HACS and restart Home Assistant.
+* **Older versions**: install [HACS](https://hacs.xyz/), open its menu (⋮) in the top right corner, choose **Custom repositories** and add `https://github.com/EuleMitKeule/device-tools` with the type *Integration*. Then download *Device Tools* in HACS.
+<!-- ha-marketplace:exclude-end -->
 
-Then go to **Settings → Devices & services → Add integration** and add *Device Tools*.
+After installing and restarting Home Assistant, go to **Settings → Devices & services → Add integration** and add *Device Tools*.
 
 Every modification is a separate entry of the Device Tools integration. Add another entry to create another modification.
 
@@ -65,7 +69,7 @@ To assign many entities at once, paste their entity ids into **Paste entities**,
 
 Under *Linked devices* you can link other devices to this device, e.g. a device that two integrations provide separately, or all lights of a light group. The device and each linked device are shown on each other's device page, while the devices and their entities stay separate. Device Tools links them by adding a shared identifier to both devices, so a linked device has to be provided by a different integration entry than this device. Removing a device from the list unlinks it.
 
-Under *Connections* you can add connections to the device, e.g. a MAC or Bluetooth address. Integrations recognize devices by their connections. For example, device trackers of routers only create a device for a tracked MAC address if a device with that address already exists. Devices sharing a connection are shown as linked devices. The existing connections of the device are kept, and removing a connection from the list removes it from the device again. When creating a device with a MAC address, Home Assistant enables device trackers waiting for it automatically. When adding the MAC address to an existing device, enable a device tracker which was disabled because its device was unknown once yourself.
+Under *Connections* you can add connections to the device, e.g. a MAC or Bluetooth address. Integrations recognize devices by their connections. For example, device trackers of routers only create a device for a tracked MAC address if a device with that address already exists. Devices sharing a connection are shown as linked devices. The existing connections of the device are kept, and removing a connection from the list removes it from the device again. When creating a device with a MAC address, Home Assistant enables device trackers waiting for it automatically. When adding the MAC address to an existing device, device trackers that Home Assistant disabled because their device was unknown stay disabled. Enable them once on their entity page.
 
 ### Create a device
 
@@ -83,7 +87,7 @@ Select a device and the devices to merge into it. All entities of the merged dev
 
 ### Editing a modification
 
-Click **Configure** on a modification to edit it. The device or entity it changes is shown at the bottom of the dialog.
+Click the gear icon (⚙) of a modification on the Device Tools integration page to edit it. The device or entity it changes is shown at the bottom of the dialog.
 
 ## How it works
 
@@ -127,6 +131,7 @@ Home Assistant 2026.8 changed devices to belong to a single integration. Previou
 
 Please report bugs and ideas on [GitHub](https://github.com/EuleMitKeule/device-tools/issues).
 
+<!-- ha-marketplace:exclude-start -->
 ## Development
 
 The project uses [uv](https://docs.astral.sh/uv/).
@@ -140,3 +145,4 @@ uv run pytest --cov
 ```
 
 Tests run against a real Home Assistant instance using [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component). Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), releases are created by semantic-release.
+<!-- ha-marketplace:exclude-end -->
