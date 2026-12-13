@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "There already is a modification of this type for it. Edit the existing modification instead."
+            "already_configured": "There already is a modification of this type for it. Edit the existing modification instead.",
+            "already_in_progress": "A dialog for this device or entity is already open. Finish or close it first."
         },
         "error": {
             "entry_not_found": "The selected device or entity does not exist",

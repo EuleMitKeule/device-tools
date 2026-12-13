@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Hierfür gibt es bereits eine Modifikation dieses Typs. Bearbeite stattdessen die bestehende Modifikation."
+            "already_configured": "Hierfür gibt es bereits eine Modifikation dieses Typs. Bearbeite stattdessen die bestehende Modifikation.",
+            "already_in_progress": "Für dieses Gerät bzw. diese Entität ist bereits ein Dialog geöffnet. Schließe ihn zuerst."
         },
         "error": {
             "entry_not_found": "Das ausgewählte Gerät oder die ausgewählte Entität existiert nicht",
