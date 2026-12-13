@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "この対象にはすでにこの種類の変更があります。代わりに既存の変更を編集してください。",
+            "already_in_progress": "このデバイスまたはエンティティのダイアログがすでに開いています。先にそれを完了するか閉じてください。"
+        },
+        "error": {
+            "entry_not_found": "選択したデバイスまたはエンティティは存在しません",
+            "child_device": "選択したデバイスは別のデバイスの一部のため変更できません。代わりに親デバイスを選択してください",
+            "cannot_merge_into_itself": "デバイスをそれ自身に統合することはできません",
+            "no_devices_to_merge": "統合するデバイスを少なくとも 1 つ選択してください",
+            "device_already_merged": "選択したデバイスの 1 つはすでに別のデバイスに統合されています",
+            "merge_chain": "別のデバイスに統合されているデバイスに、デバイスを統合することはできません",
+            "invalid_configuration_url": "設定 URL は http://、https://、または homeassistant:// で始まる必要があります",
+            "via_device_is_device": "デバイスをそれ自身経由で接続することはできません",
+            "bulk_entities_not_found": "次のエンティティまたはパターンに一致するエンティティはありませんでした: {entities}",
+            "cannot_link_to_itself": "デバイスをそれ自身にリンクすることはできません",
+            "linked_devices_same_config_entry": "リンクするデバイスは、このデバイスとは別の統合エントリーのものである必要があります",
+            "invalid_connection": "接続の 1 つが無効です。MAC アドレスと Bluetooth アドレスは 6 バイトの 16 進数である必要があります (例: aa:bb:cc:dd:ee:ff)",
+            "connection_in_use": "接続の 1 つは、同じ統合エントリーの別のデバイスにすでに属しています"
+        },
+        "step": {
+            "user": {
+                "title": "変更を追加",
+                "description": "何をしますか？",
+                "menu_options": {
+                    "device": "デバイスを変更してエンティティを割り当てる",
+                    "create_device": "新しいデバイスを作成してエンティティを割り当てる",
+                    "entity": "エンティティを変更する",
+                    "merge": "デバイスを統合する"
+                }
+            },
+            "device": {
+                "title": "デバイスを変更",
+                "description": "変更するデバイスを選択してください",
+                "data": {
+                    "modification_entry_id": "デバイス"
+                }
+            },
+            "merge": {
+                "title": "デバイスを統合する",
+                "description": "他のデバイスの統合先となるデバイスを選択してください",
+                "data": {
+                    "modification_entry_id": "デバイス"
+                }
+            },
+            "entity": {
+                "title": "エンティティを変更する",
+                "description": "変更するエンティティを選択してください",
+                "data": {
+                    "modification_entry_id": "エンティティ"
+                }
+            },
+            "create_device": {
+                "title": "デバイスを作成",
+                "description": "新しいデバイスの名前を入力してください",
+                "data": {
+                    "modification_entry_name": "名前"
+                }
+            },
+            "modify_device": {
+                "title": "{name} を変更",
+                "sections": {
+                    "device_attributes": {
+                        "name": "デバイスの属性",
+                        "description": "変更した属性は、デバイスを提供する統合が更新しても保持されます。変更をやめるには、フィールドを元の値に戻してください。",
+                        "data": {
+                            "manufacturer": "メーカー",
+                            "model": "モデル",
+                            "model_id": "モデル ID",
+                            "sw_version": "ソフトウェアバージョン",
+                            "hw_version": "ハードウェアバージョン",
+                            "serial_number": "シリアル番号",
+                            "via_device_id": "接続経由",
+                            "configuration_url": "設定 URL",
+                            "entry_type": "エントリーの種類"
+                        },
+                        "data_description": {
+                            "manufacturer": "デバイスのメーカー",
+                            "model": "デバイスのモデル名",
+                            "model_id": "デバイスのモデル識別子",
+                            "sw_version": "デバイスのソフトウェアバージョン",
+                            "hw_version": "デバイスのハードウェアバージョン",
+                            "serial_number": "デバイスのシリアル番号",
+                            "via_device_id": "このデバイスの接続経路となるデバイス (例: ハブやブリッジ)",
+                            "configuration_url": "デバイスを設定するための URL (例: https://192.168.1.10)",
+                            "entry_type": "物理的でないデバイス (例: オンラインサービス) には「サービス」を選択してください"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "エンティティ",
+                        "description": "他のデバイスのエンティティやデバイスのないエンティティをこのデバイスに移動します",
+                        "data": {
+                            "assigned_entities": "割り当てられたエンティティ",
+                            "bulk_entities": "エンティティを貼り付け"
+                        },
+                        "data_description": {
+                            "assigned_entities": "このデバイスに表示するエンティティ。すでにこのデバイスに属するエンティティは表示されません。削除したエンティティは元のデバイスに戻ります。",
+                            "bulk_entities": "追加するエンティティ ID をカンマまたは改行で区切って入力します。sensor.inverter_* のようなワイルドカードは一致するすべてのエンティティを追加します。すでにこのデバイスに属するエンティティはスキップされます。"
+                        }
+                    },
+                    "device_linking": {
+                        "name": "リンクされたデバイス",
+                        "description": "他のデバイス (例: 別の統合で追加された同じデバイス) を、デバイスページにリンクされたデバイスとして表示します。デバイスとそのエンティティは別々のままです。",
+                        "data": {
+                            "linked_device_ids": "リンクされたデバイス"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "このデバイスにリンクするデバイス。このデバイスとは別の統合エントリーのものである必要があり、同じ統合の複数のデバイスをリンクできます。ここでデバイスを削除するとリンクが解除されます。"
+                        }
+                    },
+                    "device_connections": {
+                        "name": "接続",
+                        "description": "MAC アドレスなどの接続をデバイスに追加します。他の統合はこれによってデバイスを認識し (例: ルーターのデバイストラッカー)、同じ接続を持つデバイスはリンクされたデバイスとして表示されます。",
+                        "data": {
+                            "connections": "接続"
+                        },
+                        "data_description": {
+                            "connections": "デバイスに追加する接続。既存の接続は保持されます。ここで接続を削除すると、デバイスからも削除されます。"
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "{name} を変更",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "エンティティの属性",
+                        "description": "変更した属性は、エンティティを提供する統合が更新しても保持されます。変更をやめるには、フィールドを元の値に戻してください。",
+                        "data": {
+                            "device_id": "デバイス",
+                            "entity_category": "エンティティのカテゴリー"
+                        },
+                        "data_description": {
+                            "device_id": "このエンティティが属するデバイス",
+                            "entity_category": "設定エンティティと診断エンティティは、デバイスページに別々に表示されます"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "デバイスを {name} に統合",
+                "sections": {
+                    "merge_options": {
+                        "name": "統合するデバイス",
+                        "description": "これらのデバイスのすべてのエンティティ (後から追加されたものを含む) がこのデバイスに移動されます",
+                        "data": {
+                            "merge_device_ids": "統合するデバイス"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "エンティティをこのデバイスに移動するデバイス。デバイス自体は保持され、ここでデバイスを削除するとエンティティが元に戻ります。"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "選択したデバイスまたはエンティティは存在しません",
+            "child_device": "選択したデバイスは別のデバイスの一部のため変更できません。代わりに親デバイスを選択してください",
+            "cannot_merge_into_itself": "デバイスをそれ自身に統合することはできません",
+            "no_devices_to_merge": "統合するデバイスを少なくとも 1 つ選択してください",
+            "device_already_merged": "選択したデバイスの 1 つはすでに別のデバイスに統合されています",
+            "merge_chain": "別のデバイスに統合されているデバイスに、デバイスを統合することはできません",
+            "invalid_configuration_url": "設定 URL は http://、https://、または homeassistant:// で始まる必要があります",
+            "via_device_is_device": "デバイスをそれ自身経由で接続することはできません",
+            "bulk_entities_not_found": "次のエンティティまたはパターンに一致するエンティティはありませんでした: {entities}",
+            "cannot_link_to_itself": "デバイスをそれ自身にリンクすることはできません",
+            "linked_devices_same_config_entry": "リンクするデバイスは、このデバイスとは別の統合エントリーのものである必要があります",
+            "invalid_connection": "接続の 1 つが無効です。MAC アドレスと Bluetooth アドレスは 6 バイトの 16 進数である必要があります (例: aa:bb:cc:dd:ee:ff)",
+            "connection_in_use": "接続の 1 つは、同じ統合エントリーの別のデバイスにすでに属しています"
+        },
+        "step": {
+            "init": {
+                "title": "変更を編集",
+                "sections": {
+                    "information": {
+                        "name": "情報",
+                        "description": "この変更の内容",
+                        "data": {
+                            "modification_type": "変更の種類",
+                            "modification_entry": "変更されるデバイスまたはエンティティ"
+                        },
+                        "data_description": {
+                            "modification_type": "この変更の種類。変更できません",
+                            "modification_entry": "この変更が変更するデバイスまたはエンティティ。変更できません"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "デバイスの属性",
+                        "description": "変更した属性は、デバイスを提供する統合が更新しても保持されます。変更をやめるには、フィールドを元の値に戻してください。",
+                        "data": {
+                            "manufacturer": "メーカー",
+                            "model": "モデル",
+                            "model_id": "モデル ID",
+                            "sw_version": "ソフトウェアバージョン",
+                            "hw_version": "ハードウェアバージョン",
+                            "serial_number": "シリアル番号",
+                            "via_device_id": "接続経由",
+                            "configuration_url": "設定 URL",
+                            "entry_type": "エントリーの種類"
+                        },
+                        "data_description": {
+                            "manufacturer": "デバイスのメーカー",
+                            "model": "デバイスのモデル名",
+                            "model_id": "デバイスのモデル識別子",
+                            "sw_version": "デバイスのソフトウェアバージョン",
+                            "hw_version": "デバイスのハードウェアバージョン",
+                            "serial_number": "デバイスのシリアル番号",
+                            "via_device_id": "このデバイスの接続経路となるデバイス (例: ハブやブリッジ)",
+                            "configuration_url": "デバイスを設定するための URL (例: https://192.168.1.10)",
+                            "entry_type": "物理的でないデバイス (例: オンラインサービス) には「サービス」を選択してください"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "エンティティ",
+                        "description": "他のデバイスのエンティティやデバイスのないエンティティをこのデバイスに移動します",
+                        "data": {
+                            "assigned_entities": "割り当てられたエンティティ",
+                            "bulk_entities": "エンティティを貼り付け"
+                        },
+                        "data_description": {
+                            "assigned_entities": "このデバイスに表示するエンティティ。すでにこのデバイスに属するエンティティは表示されません。削除したエンティティは元のデバイスに戻ります。",
+                            "bulk_entities": "追加するエンティティ ID をカンマまたは改行で区切って入力します。sensor.inverter_* のようなワイルドカードは一致するすべてのエンティティを追加します。すでにこのデバイスに属するエンティティはスキップされます。"
+                        }
+                    },
+                    "device_linking": {
+                        "name": "リンクされたデバイス",
+                        "description": "他のデバイス (例: 別の統合で追加された同じデバイス) を、デバイスページにリンクされたデバイスとして表示します。デバイスとそのエンティティは別々のままです。",
+                        "data": {
+                            "linked_device_ids": "リンクされたデバイス"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "このデバイスにリンクするデバイス。このデバイスとは別の統合エントリーのものである必要があり、同じ統合の複数のデバイスをリンクできます。ここでデバイスを削除するとリンクが解除されます。"
+                        }
+                    },
+                    "device_connections": {
+                        "name": "接続",
+                        "description": "MAC アドレスなどの接続をデバイスに追加します。他の統合はこれによってデバイスを認識し (例: ルーターのデバイストラッカー)、同じ接続を持つデバイスはリンクされたデバイスとして表示されます。",
+                        "data": {
+                            "connections": "接続"
+                        },
+                        "data_description": {
+                            "connections": "デバイスに追加する接続。既存の接続は保持されます。ここで接続を削除すると、デバイスからも削除されます。"
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "エンティティの属性",
+                        "description": "変更した属性は、エンティティを提供する統合が更新しても保持されます。変更をやめるには、フィールドを元の値に戻してください。",
+                        "data": {
+                            "device_id": "デバイス",
+                            "entity_category": "エンティティのカテゴリー"
+                        },
+                        "data_description": {
+                            "device_id": "このエンティティが属するデバイス",
+                            "entity_category": "設定エンティティと診断エンティティは、デバイスページに別々に表示されます"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "統合するデバイス",
+                        "description": "これらのデバイスのすべてのエンティティ (後から追加されたものを含む) がこのデバイスに移動されます",
+                        "data": {
+                            "merge_device_ids": "統合するデバイス"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "エンティティをこのデバイスに移動するデバイス。デバイス自体は保持され、ここでデバイスを削除するとエンティティが元に戻ります。"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "デバイス",
+                "entity": "エンティティ",
+                "merge": "統合"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "なし",
+                "config": "設定",
+                "diagnostic": "診断"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "デバイス",
+                "service": "サービス"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "種類",
+                    "description": "接続の種類"
+                },
+                "value": {
+                    "name": "値",
+                    "description": "アドレス (例: aa:bb:cc:dd:ee:ff)"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "変更「{title}」が存在しないデバイスまたはエンティティを参照しています",
+            "description": "変更「{title}」が、存在しない次のデバイスまたはエンティティを参照しています: {references}\n\n該当する変更は適用されません。デバイスまたはエンティティを意図的に削除した場合は、変更を編集または削除してください。そうでない場合、この問題は対象が戻ると自動的に解決されます。"
+        }
+    }
+}

@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Tälle on jo olemassa tämän tyyppinen muutos. Muokkaa sen sijaan olemassa olevaa muutosta.",
+            "already_in_progress": "Tälle laitteelle tai entiteetille on jo avoinna valintaikkuna. Viimeistele tai sulje se ensin."
+        },
+        "error": {
+            "entry_not_found": "Valittua laitetta tai entiteettiä ei ole olemassa",
+            "child_device": "Valittu laite on osa toista laitetta, eikä sitä voi muuttaa, valitse sen sijaan sen ylätason laite",
+            "cannot_merge_into_itself": "Laitetta ei voi yhdistää itseensä",
+            "no_devices_to_merge": "Valitse vähintään yksi yhdistettävä laite",
+            "device_already_merged": "Yksi valituista laitteista on jo yhdistetty toiseen laitteeseen",
+            "merge_chain": "Laitteita ei voi yhdistää laitteeseen, joka on itse yhdistetty toiseen laitteeseen",
+            "invalid_configuration_url": "Määritys-URL-osoitteen on alettava http://, https:// tai homeassistant://",
+            "via_device_is_device": "Laite ei voi olla kytketty itsensä kautta",
+            "bulk_entities_not_found": "Seuraavat entiteetit tai kuviot eivät vastanneet yhtään entiteettiä: {entities}",
+            "cannot_link_to_itself": "Laitetta ei voi linkittää itseensä",
+            "linked_devices_same_config_entry": "Linkitetyn laitteen on oltava eri integraatiomerkinnästä kuin tämä laite",
+            "invalid_connection": "Yksi yhteyksistä on virheellinen, MAC- ja Bluetooth-osoitteiden on koostuttava 6 heksadesimaalitavusta, esim. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Yksi yhteyksistä kuuluu jo toiselle saman integraatiomerkinnän laitteelle"
+        },
+        "step": {
+            "user": {
+                "title": "Lisää muutos",
+                "description": "Mitä haluat tehdä?",
+                "menu_options": {
+                    "device": "Muuta laitetta ja määritä sille entiteettejä",
+                    "create_device": "Luo uusi laite ja määritä sille entiteettejä",
+                    "entity": "Muuta entiteettiä",
+                    "merge": "Yhdistä laitteita"
+                }
+            },
+            "device": {
+                "title": "Muuta laitetta",
+                "description": "Valitse laite, jota haluat muuttaa",
+                "data": {
+                    "modification_entry_id": "Laite"
+                }
+            },
+            "merge": {
+                "title": "Yhdistä laitteita",
+                "description": "Valitse laite, johon muut laitteet yhdistetään",
+                "data": {
+                    "modification_entry_id": "Laite"
+                }
+            },
+            "entity": {
+                "title": "Muuta entiteettiä",
+                "description": "Valitse entiteetti, jota haluat muuttaa",
+                "data": {
+                    "modification_entry_id": "Entiteetti"
+                }
+            },
+            "create_device": {
+                "title": "Luo laite",
+                "description": "Anna uudelle laitteelle nimi",
+                "data": {
+                    "modification_entry_name": "Nimi"
+                }
+            },
+            "modify_device": {
+                "title": "Muuta: {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Laitteen ominaisuudet",
+                        "description": "Muutetut ominaisuudet säilyvät, vaikka laitteen tarjoava integraatio päivittäisi ne. Palauta kenttä alkuperäiseen arvoonsa lopettaaksesi sen muuttamisen.",
+                        "data": {
+                            "manufacturer": "Valmistaja",
+                            "model": "Malli",
+                            "model_id": "Mallin tunnus",
+                            "sw_version": "Ohjelmistoversio",
+                            "hw_version": "Laitteistoversio",
+                            "serial_number": "Sarjanumero",
+                            "via_device_id": "Yhdistetty kautta",
+                            "configuration_url": "Määritys-URL",
+                            "entry_type": "Merkinnän tyyppi"
+                        },
+                        "data_description": {
+                            "manufacturer": "Laitteen valmistaja",
+                            "model": "Laitteen mallinimi",
+                            "model_id": "Laitteen mallitunniste",
+                            "sw_version": "Laitteen ohjelmistoversio",
+                            "hw_version": "Laitteen laitteistoversio",
+                            "serial_number": "Laitteen sarjanumero",
+                            "via_device_id": "Laite, jonka kautta tämä laite on kytketty, esim. keskitin tai silta",
+                            "configuration_url": "URL-osoite laitteen määrittämiseen, esim. https://192.168.1.10",
+                            "entry_type": "Valitse Palvelu laitteille, jotka eivät ole fyysisiä, esim. verkkopalvelut"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entiteetit",
+                        "description": "Siirrä tähän laitteeseen muiden laitteiden entiteettejä tai entiteettejä ilman laitetta",
+                        "data": {
+                            "assigned_entities": "Määritetyt entiteetit",
+                            "bulk_entities": "Liitä entiteetit"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Tässä laitteessa näytettävät entiteetit. Laitteeseen jo kuuluvia entiteettejä ei luetella. Poistetut entiteetit palaavat alkuperäiseen laitteeseensa.",
+                            "bulk_entities": "Lisättävien entiteettien tunnukset pilkuilla tai rivinvaihdoilla erotettuina. Jokerimerkit, kuten sensor.inverter_*, lisäävät kaikki vastaavat entiteetit. Laitteeseen jo kuuluvat entiteetit ohitetaan."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Linkitetyt laitteet",
+                        "description": "Näytä muita laitteita, esim. sama laite toisen integraation kautta lisättynä, linkitettyinä laitteina laitesivulla. Laitteet ja niiden entiteetit pysyvät erillään.",
+                        "data": {
+                            "linked_device_ids": "Linkitetyt laitteet"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Tähän laitteeseen linkitettävät laitteet. Niiden on oltava eri integraatiomerkinnästä kuin tämä laite, saman integraation useita laitteita voi linkittää. Laitteen poistaminen tästä poistaa linkityksen."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Yhteydet",
+                        "description": "Lisää laitteelle yhteyksiä, kuten MAC-osoite. Muut integraatiot tunnistavat laitteen niiden perusteella, esim. reitittimien laiteseurannat, ja laitteet, joilla on sama yhteys, näytetään linkitettyinä laitteina.",
+                        "data": {
+                            "connections": "Yhteydet"
+                        },
+                        "data_description": {
+                            "connections": "Laitteelle lisätyt yhteydet. Sen nykyiset yhteydet säilyvät. Yhteyden poistaminen tästä poistaa sen laitteesta."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "Muuta: {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Entiteetin ominaisuudet",
+                        "description": "Muutetut ominaisuudet säilyvät, vaikka entiteetin tarjoava integraatio päivittäisi ne. Palauta kenttä alkuperäiseen arvoonsa lopettaaksesi sen muuttamisen.",
+                        "data": {
+                            "device_id": "Laite",
+                            "entity_category": "Entiteetin luokka"
+                        },
+                        "data_description": {
+                            "device_id": "Laite, johon tämä entiteetti kuuluu",
+                            "entity_category": "Määritys- ja diagnostiikkaentiteetit näytetään laitesivulla erikseen"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Yhdistä laitteita kohteeseen {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Yhdistettävät laitteet",
+                        "description": "Kaikki näiden laitteiden entiteetit siirretään laitteeseen, myös niihin myöhemmin lisättävät entiteetit",
+                        "data": {
+                            "merge_device_ids": "Yhdistettävät laitteet"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Laitteet, joiden entiteetit siirretään laitteeseen. Itse laitteet säilyvät, laitteen poistaminen tästä siirtää sen entiteetit takaisin."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "Valittua laitetta tai entiteettiä ei ole olemassa",
+            "child_device": "Valittu laite on osa toista laitetta, eikä sitä voi muuttaa, valitse sen sijaan sen ylätason laite",
+            "cannot_merge_into_itself": "Laitetta ei voi yhdistää itseensä",
+            "no_devices_to_merge": "Valitse vähintään yksi yhdistettävä laite",
+            "device_already_merged": "Yksi valituista laitteista on jo yhdistetty toiseen laitteeseen",
+            "merge_chain": "Laitteita ei voi yhdistää laitteeseen, joka on itse yhdistetty toiseen laitteeseen",
+            "invalid_configuration_url": "Määritys-URL-osoitteen on alettava http://, https:// tai homeassistant://",
+            "via_device_is_device": "Laite ei voi olla kytketty itsensä kautta",
+            "bulk_entities_not_found": "Seuraavat entiteetit tai kuviot eivät vastanneet yhtään entiteettiä: {entities}",
+            "cannot_link_to_itself": "Laitetta ei voi linkittää itseensä",
+            "linked_devices_same_config_entry": "Linkitetyn laitteen on oltava eri integraatiomerkinnästä kuin tämä laite",
+            "invalid_connection": "Yksi yhteyksistä on virheellinen, MAC- ja Bluetooth-osoitteiden on koostuttava 6 heksadesimaalitavusta, esim. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Yksi yhteyksistä kuuluu jo toiselle saman integraatiomerkinnän laitteelle"
+        },
+        "step": {
+            "init": {
+                "title": "Muokkaa muutosta",
+                "sections": {
+                    "information": {
+                        "name": "Tiedot",
+                        "description": "Mitä tämä muutos muuttaa",
+                        "data": {
+                            "modification_type": "Muutoksen tyyppi",
+                            "modification_entry": "Muutettu laite tai entiteetti"
+                        },
+                        "data_description": {
+                            "modification_type": "Tämän muutoksen tyyppi, sitä ei voi muuttaa",
+                            "modification_entry": "Tämän muutoksen muuttama laite tai entiteetti, sitä ei voi muuttaa"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Laitteen ominaisuudet",
+                        "description": "Muutetut ominaisuudet säilyvät, vaikka laitteen tarjoava integraatio päivittäisi ne. Palauta kenttä alkuperäiseen arvoonsa lopettaaksesi sen muuttamisen.",
+                        "data": {
+                            "manufacturer": "Valmistaja",
+                            "model": "Malli",
+                            "model_id": "Mallin tunnus",
+                            "sw_version": "Ohjelmistoversio",
+                            "hw_version": "Laitteistoversio",
+                            "serial_number": "Sarjanumero",
+                            "via_device_id": "Yhdistetty kautta",
+                            "configuration_url": "Määritys-URL",
+                            "entry_type": "Merkinnän tyyppi"
+                        },
+                        "data_description": {
+                            "manufacturer": "Laitteen valmistaja",
+                            "model": "Laitteen mallinimi",
+                            "model_id": "Laitteen mallitunniste",
+                            "sw_version": "Laitteen ohjelmistoversio",
+                            "hw_version": "Laitteen laitteistoversio",
+                            "serial_number": "Laitteen sarjanumero",
+                            "via_device_id": "Laite, jonka kautta tämä laite on kytketty, esim. keskitin tai silta",
+                            "configuration_url": "URL-osoite laitteen määrittämiseen, esim. https://192.168.1.10",
+                            "entry_type": "Valitse Palvelu laitteille, jotka eivät ole fyysisiä, esim. verkkopalvelut"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entiteetit",
+                        "description": "Siirrä tähän laitteeseen muiden laitteiden entiteettejä tai entiteettejä ilman laitetta",
+                        "data": {
+                            "assigned_entities": "Määritetyt entiteetit",
+                            "bulk_entities": "Liitä entiteetit"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Tässä laitteessa näytettävät entiteetit. Laitteeseen jo kuuluvia entiteettejä ei luetella. Poistetut entiteetit palaavat alkuperäiseen laitteeseensa.",
+                            "bulk_entities": "Lisättävien entiteettien tunnukset pilkuilla tai rivinvaihdoilla erotettuina. Jokerimerkit, kuten sensor.inverter_*, lisäävät kaikki vastaavat entiteetit. Laitteeseen jo kuuluvat entiteetit ohitetaan."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Linkitetyt laitteet",
+                        "description": "Näytä muita laitteita, esim. sama laite toisen integraation kautta lisättynä, linkitettyinä laitteina laitesivulla. Laitteet ja niiden entiteetit pysyvät erillään.",
+                        "data": {
+                            "linked_device_ids": "Linkitetyt laitteet"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Tähän laitteeseen linkitettävät laitteet. Niiden on oltava eri integraatiomerkinnästä kuin tämä laite, saman integraation useita laitteita voi linkittää. Laitteen poistaminen tästä poistaa linkityksen."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Yhteydet",
+                        "description": "Lisää laitteelle yhteyksiä, kuten MAC-osoite. Muut integraatiot tunnistavat laitteen niiden perusteella, esim. reitittimien laiteseurannat, ja laitteet, joilla on sama yhteys, näytetään linkitettyinä laitteina.",
+                        "data": {
+                            "connections": "Yhteydet"
+                        },
+                        "data_description": {
+                            "connections": "Laitteelle lisätyt yhteydet. Sen nykyiset yhteydet säilyvät. Yhteyden poistaminen tästä poistaa sen laitteesta."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Entiteetin ominaisuudet",
+                        "description": "Muutetut ominaisuudet säilyvät, vaikka entiteetin tarjoava integraatio päivittäisi ne. Palauta kenttä alkuperäiseen arvoonsa lopettaaksesi sen muuttamisen.",
+                        "data": {
+                            "device_id": "Laite",
+                            "entity_category": "Entiteetin luokka"
+                        },
+                        "data_description": {
+                            "device_id": "Laite, johon tämä entiteetti kuuluu",
+                            "entity_category": "Määritys- ja diagnostiikkaentiteetit näytetään laitesivulla erikseen"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Yhdistettävät laitteet",
+                        "description": "Kaikki näiden laitteiden entiteetit siirretään laitteeseen, myös niihin myöhemmin lisättävät entiteetit",
+                        "data": {
+                            "merge_device_ids": "Yhdistettävät laitteet"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Laitteet, joiden entiteetit siirretään laitteeseen. Itse laitteet säilyvät, laitteen poistaminen tästä siirtää sen entiteetit takaisin."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Laite",
+                "entity": "Entiteetti",
+                "merge": "Yhdistäminen"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Ei mitään",
+                "config": "Määritys",
+                "diagnostic": "Diagnostiikka"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Laite",
+                "service": "Palvelu"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Tyyppi",
+                    "description": "Yhteyden tyyppi"
+                },
+                "value": {
+                    "name": "Arvo",
+                    "description": "Osoite, esim. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "Muutos \"{title}\" viittaa puuttuviin laitteisiin tai entiteetteihin",
+            "description": "Muutos \"{title}\" viittaa seuraaviin laitteisiin tai entiteetteihin, joita ei ole olemassa: {references}\n\nNiihin liittyviä muutoksia ei käytetä. Jos laite tai entiteetti poistettiin tarkoituksella, muokkaa tai poista muutos. Muussa tapauksessa tämä ongelma ratkeaa automaattisesti, kun se on taas olemassa."
+        }
+    }
+}

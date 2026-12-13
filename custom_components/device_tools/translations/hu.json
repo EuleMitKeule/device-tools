@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ehhez már létezik ilyen típusú módosítás. Inkább a meglévő módosítást szerkeszd.",
+            "already_in_progress": "Ehhez az eszközhöz vagy entitáshoz már meg van nyitva egy párbeszédablak. Előbb fejezd be vagy zárd be."
+        },
+        "error": {
+            "entry_not_found": "A kiválasztott eszköz vagy entitás nem létezik",
+            "child_device": "A kiválasztott eszköz egy másik eszköz része, ezért nem módosítható, válaszd inkább a szülőeszközét",
+            "cannot_merge_into_itself": "Egy eszköz nem egyesíthető önmagával",
+            "no_devices_to_merge": "Válassz ki legalább egy egyesítendő eszközt",
+            "device_already_merged": "A kiválasztott eszközök egyike már egy másik eszközzel van egyesítve",
+            "merge_chain": "Eszközök nem egyesíthetők olyan eszközzel, amely maga is egy másik eszközzel van egyesítve",
+            "invalid_configuration_url": "A konfigurációs URL-nek http://, https:// vagy homeassistant:// előtaggal kell kezdődnie",
+            "via_device_is_device": "Egy eszköz nem csatlakozhat önmagán keresztül",
+            "bulk_entities_not_found": "A következő entitások vagy minták egyetlen entitásra sem illeszkednek: {entities}",
+            "cannot_link_to_itself": "Egy eszköz nem kapcsolható össze önmagával",
+            "linked_devices_same_config_entry": "Az összekapcsolt eszköznek más integrációs bejegyzésből kell származnia, mint ennek az eszköznek",
+            "invalid_connection": "Az egyik kapcsolat érvénytelen, a MAC- és Bluetooth-címeknek 6 hexadecimális bájtból kell állniuk, pl. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Az egyik kapcsolat már ugyanazon integrációs bejegyzés egy másik eszközéhez tartozik"
+        },
+        "step": {
+            "user": {
+                "title": "Módosítás hozzáadása",
+                "description": "Mit szeretnél tenni?",
+                "menu_options": {
+                    "device": "Eszköz módosítása és entitások hozzárendelése",
+                    "create_device": "Új eszköz létrehozása és entitások hozzárendelése",
+                    "entity": "Entitás módosítása",
+                    "merge": "Eszközök egyesítése"
+                }
+            },
+            "device": {
+                "title": "Eszköz módosítása",
+                "description": "Válaszd ki a módosítandó eszközt",
+                "data": {
+                    "modification_entry_id": "Eszköz"
+                }
+            },
+            "merge": {
+                "title": "Eszközök egyesítése",
+                "description": "Válaszd ki az eszközt, amellyel a többi eszközt egyesíteni kell",
+                "data": {
+                    "modification_entry_id": "Eszköz"
+                }
+            },
+            "entity": {
+                "title": "Entitás módosítása",
+                "description": "Válaszd ki a módosítandó entitást",
+                "data": {
+                    "modification_entry_id": "Entitás"
+                }
+            },
+            "create_device": {
+                "title": "Eszköz létrehozása",
+                "description": "Add meg az új eszköz nevét",
+                "data": {
+                    "modification_entry_name": "Név"
+                }
+            },
+            "modify_device": {
+                "title": "{name} módosítása",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Eszköz attribútumai",
+                        "description": "A módosított attribútumok akkor is megmaradnak, ha az eszközt biztosító integráció frissíti őket. Állítsd vissza egy mező eredeti értékét, hogy ne módosítsd tovább.",
+                        "data": {
+                            "manufacturer": "Gyártó",
+                            "model": "Modell",
+                            "model_id": "Modellazonosító",
+                            "sw_version": "Szoftververzió",
+                            "hw_version": "Hardververzió",
+                            "serial_number": "Sorozatszám",
+                            "via_device_id": "Csatlakozás ezen keresztül",
+                            "configuration_url": "Konfigurációs URL",
+                            "entry_type": "Bejegyzés típusa"
+                        },
+                        "data_description": {
+                            "manufacturer": "Az eszköz gyártója",
+                            "model": "Az eszköz modellneve",
+                            "model_id": "Az eszköz modellazonosítója",
+                            "sw_version": "Az eszköz szoftververziója",
+                            "hw_version": "Az eszköz hardververziója",
+                            "serial_number": "Az eszköz sorozatszáma",
+                            "via_device_id": "Az eszköz, amelyen keresztül ez az eszköz csatlakozik, pl. egy hub vagy híd",
+                            "configuration_url": "Egy URL az eszköz beállításához, pl. https://192.168.1.10",
+                            "entry_type": "Nem fizikai eszközökhöz, pl. online szolgáltatásokhoz válaszd a Szolgáltatás lehetőséget"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entitások",
+                        "description": "Más eszközök vagy eszköz nélküli entitások áthelyezése ehhez az eszközhöz",
+                        "data": {
+                            "assigned_entities": "Hozzárendelt entitások",
+                            "bulk_entities": "Entitások beillesztése"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Az ennél az eszköznél megjelenő entitások. Az eszközhöz már tartozó entitások nincsenek felsorolva. Az eltávolított entitások visszakerülnek az eredeti eszközükhöz.",
+                            "bulk_entities": "Hozzáadandó entitásazonosítók vesszővel vagy új sorral elválasztva. Az olyan helyettesítő karakterek, mint a sensor.inverter_*, minden illeszkedő entitást hozzáadnak. Az eszközhöz már tartozó entitások kimaradnak."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Összekapcsolt eszközök",
+                        "description": "Más eszközök, pl. egy másik integráción keresztül hozzáadott ugyanazon eszköz megjelenítése összekapcsolt eszközként az eszközoldalon. Az eszközök és entitásaik különállóak maradnak.",
+                        "data": {
+                            "linked_device_ids": "Összekapcsolt eszközök"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Az ehhez az eszközhöz kapcsolandó eszközök. Más integrációs bejegyzésből kell származniuk, mint ennek az eszköznek, ugyanazon integráció több eszköze is összekapcsolható. Egy eszköz itteni eltávolítása megszünteti a kapcsolatot."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Kapcsolatok",
+                        "description": "Adj kapcsolatokat, például MAC-címet az eszközhöz. Más integrációk ezek alapján ismerik fel az eszközt, pl. a routerek eszközkövetői, az azonos kapcsolattal rendelkező eszközök pedig összekapcsolt eszközként jelennek meg.",
+                        "data": {
+                            "connections": "Kapcsolatok"
+                        },
+                        "data_description": {
+                            "connections": "Az eszközhöz hozzáadott kapcsolatok. A meglévő kapcsolatai megmaradnak. Egy kapcsolat itteni eltávolítása eltávolítja azt az eszközről."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "{name} módosítása",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Entitás attribútumai",
+                        "description": "A módosított attribútumok akkor is megmaradnak, ha az entitást biztosító integráció frissíti őket. Állítsd vissza egy mező eredeti értékét, hogy ne módosítsd tovább.",
+                        "data": {
+                            "device_id": "Eszköz",
+                            "entity_category": "Entitás kategóriája"
+                        },
+                        "data_description": {
+                            "device_id": "Az eszköz, amelyhez ez az entitás tartozik",
+                            "entity_category": "A konfigurációs és diagnosztikai entitások külön jelennek meg az eszközoldalon"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Eszközök egyesítése ezzel: {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Egyesítendő eszközök",
+                        "description": "Ezen eszközök összes entitása átkerül az eszközhöz, a később hozzájuk adott entitásokkal együtt",
+                        "data": {
+                            "merge_device_ids": "Egyesítendő eszközök"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Az eszközök, amelyek entitásai átkerülnek az eszközhöz. Maguk az eszközök megmaradnak, egy eszköz itteni eltávolítása visszahelyezi az entitásait."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "A kiválasztott eszköz vagy entitás nem létezik",
+            "child_device": "A kiválasztott eszköz egy másik eszköz része, ezért nem módosítható, válaszd inkább a szülőeszközét",
+            "cannot_merge_into_itself": "Egy eszköz nem egyesíthető önmagával",
+            "no_devices_to_merge": "Válassz ki legalább egy egyesítendő eszközt",
+            "device_already_merged": "A kiválasztott eszközök egyike már egy másik eszközzel van egyesítve",
+            "merge_chain": "Eszközök nem egyesíthetők olyan eszközzel, amely maga is egy másik eszközzel van egyesítve",
+            "invalid_configuration_url": "A konfigurációs URL-nek http://, https:// vagy homeassistant:// előtaggal kell kezdődnie",
+            "via_device_is_device": "Egy eszköz nem csatlakozhat önmagán keresztül",
+            "bulk_entities_not_found": "A következő entitások vagy minták egyetlen entitásra sem illeszkednek: {entities}",
+            "cannot_link_to_itself": "Egy eszköz nem kapcsolható össze önmagával",
+            "linked_devices_same_config_entry": "Az összekapcsolt eszköznek más integrációs bejegyzésből kell származnia, mint ennek az eszköznek",
+            "invalid_connection": "Az egyik kapcsolat érvénytelen, a MAC- és Bluetooth-címeknek 6 hexadecimális bájtból kell állniuk, pl. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Az egyik kapcsolat már ugyanazon integrációs bejegyzés egy másik eszközéhez tartozik"
+        },
+        "step": {
+            "init": {
+                "title": "Módosítás szerkesztése",
+                "sections": {
+                    "information": {
+                        "name": "Információ",
+                        "description": "Mit módosít ez a módosítás",
+                        "data": {
+                            "modification_type": "Módosítás típusa",
+                            "modification_entry": "Módosított eszköz vagy entitás"
+                        },
+                        "data_description": {
+                            "modification_type": "A módosítás típusa, nem változtatható meg",
+                            "modification_entry": "Az eszköz vagy entitás, amelyet ez a módosítás módosít, nem változtatható meg"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Eszköz attribútumai",
+                        "description": "A módosított attribútumok akkor is megmaradnak, ha az eszközt biztosító integráció frissíti őket. Állítsd vissza egy mező eredeti értékét, hogy ne módosítsd tovább.",
+                        "data": {
+                            "manufacturer": "Gyártó",
+                            "model": "Modell",
+                            "model_id": "Modellazonosító",
+                            "sw_version": "Szoftververzió",
+                            "hw_version": "Hardververzió",
+                            "serial_number": "Sorozatszám",
+                            "via_device_id": "Csatlakozás ezen keresztül",
+                            "configuration_url": "Konfigurációs URL",
+                            "entry_type": "Bejegyzés típusa"
+                        },
+                        "data_description": {
+                            "manufacturer": "Az eszköz gyártója",
+                            "model": "Az eszköz modellneve",
+                            "model_id": "Az eszköz modellazonosítója",
+                            "sw_version": "Az eszköz szoftververziója",
+                            "hw_version": "Az eszköz hardververziója",
+                            "serial_number": "Az eszköz sorozatszáma",
+                            "via_device_id": "Az eszköz, amelyen keresztül ez az eszköz csatlakozik, pl. egy hub vagy híd",
+                            "configuration_url": "Egy URL az eszköz beállításához, pl. https://192.168.1.10",
+                            "entry_type": "Nem fizikai eszközökhöz, pl. online szolgáltatásokhoz válaszd a Szolgáltatás lehetőséget"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entitások",
+                        "description": "Más eszközök vagy eszköz nélküli entitások áthelyezése ehhez az eszközhöz",
+                        "data": {
+                            "assigned_entities": "Hozzárendelt entitások",
+                            "bulk_entities": "Entitások beillesztése"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Az ennél az eszköznél megjelenő entitások. Az eszközhöz már tartozó entitások nincsenek felsorolva. Az eltávolított entitások visszakerülnek az eredeti eszközükhöz.",
+                            "bulk_entities": "Hozzáadandó entitásazonosítók vesszővel vagy új sorral elválasztva. Az olyan helyettesítő karakterek, mint a sensor.inverter_*, minden illeszkedő entitást hozzáadnak. Az eszközhöz már tartozó entitások kimaradnak."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Összekapcsolt eszközök",
+                        "description": "Más eszközök, pl. egy másik integráción keresztül hozzáadott ugyanazon eszköz megjelenítése összekapcsolt eszközként az eszközoldalon. Az eszközök és entitásaik különállóak maradnak.",
+                        "data": {
+                            "linked_device_ids": "Összekapcsolt eszközök"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Az ehhez az eszközhöz kapcsolandó eszközök. Más integrációs bejegyzésből kell származniuk, mint ennek az eszköznek, ugyanazon integráció több eszköze is összekapcsolható. Egy eszköz itteni eltávolítása megszünteti a kapcsolatot."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Kapcsolatok",
+                        "description": "Adj kapcsolatokat, például MAC-címet az eszközhöz. Más integrációk ezek alapján ismerik fel az eszközt, pl. a routerek eszközkövetői, az azonos kapcsolattal rendelkező eszközök pedig összekapcsolt eszközként jelennek meg.",
+                        "data": {
+                            "connections": "Kapcsolatok"
+                        },
+                        "data_description": {
+                            "connections": "Az eszközhöz hozzáadott kapcsolatok. A meglévő kapcsolatai megmaradnak. Egy kapcsolat itteni eltávolítása eltávolítja azt az eszközről."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Entitás attribútumai",
+                        "description": "A módosított attribútumok akkor is megmaradnak, ha az entitást biztosító integráció frissíti őket. Állítsd vissza egy mező eredeti értékét, hogy ne módosítsd tovább.",
+                        "data": {
+                            "device_id": "Eszköz",
+                            "entity_category": "Entitás kategóriája"
+                        },
+                        "data_description": {
+                            "device_id": "Az eszköz, amelyhez ez az entitás tartozik",
+                            "entity_category": "A konfigurációs és diagnosztikai entitások külön jelennek meg az eszközoldalon"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Egyesítendő eszközök",
+                        "description": "Ezen eszközök összes entitása átkerül az eszközhöz, a később hozzájuk adott entitásokkal együtt",
+                        "data": {
+                            "merge_device_ids": "Egyesítendő eszközök"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Az eszközök, amelyek entitásai átkerülnek az eszközhöz. Maguk az eszközök megmaradnak, egy eszköz itteni eltávolítása visszahelyezi az entitásait."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Eszköz",
+                "entity": "Entitás",
+                "merge": "Egyesítés"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Nincs",
+                "config": "Konfiguráció",
+                "diagnostic": "Diagnosztika"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Eszköz",
+                "service": "Szolgáltatás"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Típus",
+                    "description": "A kapcsolat típusa"
+                },
+                "value": {
+                    "name": "Érték",
+                    "description": "A cím, pl. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "A(z) „{title}” módosítás hiányzó eszközökre vagy entitásokra hivatkozik",
+            "description": "A(z) „{title}” módosítás a következő, nem létező eszközökre vagy entitásokra hivatkozik: {references}\n\nAz érintett változtatások nem lépnek érvénybe. Ha egy eszközt vagy entitást szándékosan távolítottál el, szerkeszd vagy töröld a módosítást. Ellenkező esetben ez a probléma automatikusan megoldódik, amint újra elérhető."
+        }
+    }
+}
