@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Hiervoor bestaat al een aanpassing van dit type. Bewerk in plaats daarvan de bestaande aanpassing.",
+            "already_in_progress": "Er is al een dialoog geopend voor dit apparaat of deze entiteit. Rond deze eerst af of sluit hem."
+        },
+        "error": {
+            "entry_not_found": "Het geselecteerde apparaat of de geselecteerde entiteit bestaat niet",
+            "child_device": "Het geselecteerde apparaat is onderdeel van een ander apparaat en kan niet worden gewijzigd, selecteer in plaats daarvan het bovenliggende apparaat",
+            "cannot_merge_into_itself": "Een apparaat kan niet met zichzelf worden samengevoegd",
+            "no_devices_to_merge": "Selecteer ten minste één apparaat om samen te voegen",
+            "device_already_merged": "Een van de geselecteerde apparaten is al samengevoegd met een ander apparaat",
+            "merge_chain": "Apparaten kunnen niet worden samengevoegd met een apparaat dat zelf al met een ander apparaat is samengevoegd",
+            "invalid_configuration_url": "De configuratie-URL moet beginnen met http://, https:// of homeassistant://",
+            "via_device_is_device": "Een apparaat kan niet via zichzelf verbonden zijn",
+            "bulk_entities_not_found": "De volgende entiteiten of patronen kwamen met geen enkele entiteit overeen: {entities}",
+            "cannot_link_to_itself": "Een apparaat kan niet aan zichzelf worden gekoppeld",
+            "linked_devices_same_config_entry": "Een gekoppeld apparaat moet afkomstig zijn van een andere integratie-invoer dan dit apparaat",
+            "invalid_connection": "Een van de verbindingen is ongeldig, MAC- en Bluetooth-adressen moeten uit 6 hexadecimale bytes bestaan, bijv. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Een van de verbindingen hoort al bij een ander apparaat van dezelfde integratie-invoer"
+        },
+        "step": {
+            "user": {
+                "title": "Aanpassing toevoegen",
+                "description": "Wat wil je doen?",
+                "menu_options": {
+                    "device": "Een apparaat wijzigen en er entiteiten aan toewijzen",
+                    "create_device": "Een nieuw apparaat aanmaken en er entiteiten aan toewijzen",
+                    "entity": "Een entiteit wijzigen",
+                    "merge": "Apparaten samenvoegen"
+                }
+            },
+            "device": {
+                "title": "Een apparaat wijzigen",
+                "description": "Selecteer het apparaat dat je wilt wijzigen",
+                "data": {
+                    "modification_entry_id": "Apparaat"
+                }
+            },
+            "merge": {
+                "title": "Apparaten samenvoegen",
+                "description": "Selecteer het apparaat waarmee de andere apparaten moeten worden samengevoegd",
+                "data": {
+                    "modification_entry_id": "Apparaat"
+                }
+            },
+            "entity": {
+                "title": "Een entiteit wijzigen",
+                "description": "Selecteer de entiteit die je wilt wijzigen",
+                "data": {
+                    "modification_entry_id": "Entiteit"
+                }
+            },
+            "create_device": {
+                "title": "Een apparaat aanmaken",
+                "description": "Voer een naam in voor het nieuwe apparaat",
+                "data": {
+                    "modification_entry_name": "Naam"
+                }
+            },
+            "modify_device": {
+                "title": "{name} wijzigen",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Apparaatkenmerken",
+                        "description": "Gewijzigde kenmerken blijven behouden, ook als de integratie die het apparaat levert ze bijwerkt. Zet een veld terug naar de oorspronkelijke waarde om het niet langer te wijzigen.",
+                        "data": {
+                            "manufacturer": "Fabrikant",
+                            "model": "Model",
+                            "model_id": "Model-ID",
+                            "sw_version": "Softwareversie",
+                            "hw_version": "Hardwareversie",
+                            "serial_number": "Serienummer",
+                            "via_device_id": "Verbonden via",
+                            "configuration_url": "Configuratie-URL",
+                            "entry_type": "Invoertype"
+                        },
+                        "data_description": {
+                            "manufacturer": "De fabrikant van het apparaat",
+                            "model": "De modelnaam van het apparaat",
+                            "model_id": "De modelaanduiding van het apparaat",
+                            "sw_version": "De softwareversie van het apparaat",
+                            "hw_version": "De hardwareversie van het apparaat",
+                            "serial_number": "Het serienummer van het apparaat",
+                            "via_device_id": "Het apparaat waarlangs dit apparaat verbonden is, bijv. een hub of bridge",
+                            "configuration_url": "Een URL om het apparaat te configureren, bijv. https://192.168.1.10",
+                            "entry_type": "Kies dienst voor apparaten die niet fysiek zijn, bijv. online diensten"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entiteiten",
+                        "description": "Entiteiten van andere apparaten of zonder apparaat naar dit apparaat verplaatsen",
+                        "data": {
+                            "assigned_entities": "Toegewezen entiteiten",
+                            "bulk_entities": "Entiteiten plakken"
+                        },
+                        "data_description": {
+                            "assigned_entities": "De entiteiten die bij dit apparaat worden getoond. Entiteiten die al bij het apparaat horen, worden niet weergegeven. Verwijderde entiteiten keren terug naar hun oorspronkelijke apparaat.",
+                            "bulk_entities": "Toe te voegen entiteit-ID's, gescheiden door komma's of nieuwe regels. Jokertekens zoals sensor.inverter_* voegen alle overeenkomende entiteiten toe. Entiteiten die al bij het apparaat horen, worden overgeslagen."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Gekoppelde apparaten",
+                        "description": "Toon andere apparaten, bijv. hetzelfde apparaat dat via een andere integratie is toegevoegd, als gekoppelde apparaten op de apparaatpagina. De apparaten en hun entiteiten blijven gescheiden.",
+                        "data": {
+                            "linked_device_ids": "Gekoppelde apparaten"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "De apparaten die aan dit apparaat worden gekoppeld. Ze moeten afkomstig zijn van een andere integratie-invoer dan dit apparaat, meerdere apparaten van dezelfde integratie kunnen worden gekoppeld. Een apparaat hier verwijderen ontkoppelt het."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Verbindingen",
+                        "description": "Voeg verbindingen zoals een MAC-adres toe aan het apparaat. Andere integraties herkennen het apparaat daaraan, bijv. device trackers van routers, en apparaten met dezelfde verbinding worden als gekoppelde apparaten getoond.",
+                        "data": {
+                            "connections": "Verbindingen"
+                        },
+                        "data_description": {
+                            "connections": "De verbindingen die aan het apparaat worden toegevoegd. De bestaande verbindingen blijven behouden. Een verbinding hier verwijderen verwijdert haar van het apparaat."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "{name} wijzigen",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Entiteitkenmerken",
+                        "description": "Gewijzigde kenmerken blijven behouden, ook als de integratie die de entiteit levert ze bijwerkt. Zet een veld terug naar de oorspronkelijke waarde om het niet langer te wijzigen.",
+                        "data": {
+                            "device_id": "Apparaat",
+                            "entity_category": "Entiteitcategorie"
+                        },
+                        "data_description": {
+                            "device_id": "Het apparaat waartoe deze entiteit behoort",
+                            "entity_category": "Configuratie- en diagnose-entiteiten worden apart getoond op de apparaatpagina"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Apparaten samenvoegen met {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Samen te voegen apparaten",
+                        "description": "Alle entiteiten van deze apparaten worden naar het apparaat verplaatst, ook entiteiten die later worden toegevoegd",
+                        "data": {
+                            "merge_device_ids": "Samen te voegen apparaten"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "De apparaten waarvan de entiteiten naar het apparaat worden verplaatst. De apparaten zelf blijven behouden, een apparaat hier verwijderen verplaatst de entiteiten terug."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "Het geselecteerde apparaat of de geselecteerde entiteit bestaat niet",
+            "child_device": "Het geselecteerde apparaat is onderdeel van een ander apparaat en kan niet worden gewijzigd, selecteer in plaats daarvan het bovenliggende apparaat",
+            "cannot_merge_into_itself": "Een apparaat kan niet met zichzelf worden samengevoegd",
+            "no_devices_to_merge": "Selecteer ten minste één apparaat om samen te voegen",
+            "device_already_merged": "Een van de geselecteerde apparaten is al samengevoegd met een ander apparaat",
+            "merge_chain": "Apparaten kunnen niet worden samengevoegd met een apparaat dat zelf al met een ander apparaat is samengevoegd",
+            "invalid_configuration_url": "De configuratie-URL moet beginnen met http://, https:// of homeassistant://",
+            "via_device_is_device": "Een apparaat kan niet via zichzelf verbonden zijn",
+            "bulk_entities_not_found": "De volgende entiteiten of patronen kwamen met geen enkele entiteit overeen: {entities}",
+            "cannot_link_to_itself": "Een apparaat kan niet aan zichzelf worden gekoppeld",
+            "linked_devices_same_config_entry": "Een gekoppeld apparaat moet afkomstig zijn van een andere integratie-invoer dan dit apparaat",
+            "invalid_connection": "Een van de verbindingen is ongeldig, MAC- en Bluetooth-adressen moeten uit 6 hexadecimale bytes bestaan, bijv. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Een van de verbindingen hoort al bij een ander apparaat van dezelfde integratie-invoer"
+        },
+        "step": {
+            "init": {
+                "title": "Aanpassing bewerken",
+                "sections": {
+                    "information": {
+                        "name": "Informatie",
+                        "description": "Wat deze aanpassing wijzigt",
+                        "data": {
+                            "modification_type": "Type aanpassing",
+                            "modification_entry": "Gewijzigd apparaat of gewijzigde entiteit"
+                        },
+                        "data_description": {
+                            "modification_type": "Het type van deze aanpassing, dit kan niet worden gewijzigd",
+                            "modification_entry": "Het apparaat of de entiteit die deze aanpassing wijzigt, dit kan niet worden gewijzigd"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Apparaatkenmerken",
+                        "description": "Gewijzigde kenmerken blijven behouden, ook als de integratie die het apparaat levert ze bijwerkt. Zet een veld terug naar de oorspronkelijke waarde om het niet langer te wijzigen.",
+                        "data": {
+                            "manufacturer": "Fabrikant",
+                            "model": "Model",
+                            "model_id": "Model-ID",
+                            "sw_version": "Softwareversie",
+                            "hw_version": "Hardwareversie",
+                            "serial_number": "Serienummer",
+                            "via_device_id": "Verbonden via",
+                            "configuration_url": "Configuratie-URL",
+                            "entry_type": "Invoertype"
+                        },
+                        "data_description": {
+                            "manufacturer": "De fabrikant van het apparaat",
+                            "model": "De modelnaam van het apparaat",
+                            "model_id": "De modelaanduiding van het apparaat",
+                            "sw_version": "De softwareversie van het apparaat",
+                            "hw_version": "De hardwareversie van het apparaat",
+                            "serial_number": "Het serienummer van het apparaat",
+                            "via_device_id": "Het apparaat waarlangs dit apparaat verbonden is, bijv. een hub of bridge",
+                            "configuration_url": "Een URL om het apparaat te configureren, bijv. https://192.168.1.10",
+                            "entry_type": "Kies dienst voor apparaten die niet fysiek zijn, bijv. online diensten"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entiteiten",
+                        "description": "Entiteiten van andere apparaten of zonder apparaat naar dit apparaat verplaatsen",
+                        "data": {
+                            "assigned_entities": "Toegewezen entiteiten",
+                            "bulk_entities": "Entiteiten plakken"
+                        },
+                        "data_description": {
+                            "assigned_entities": "De entiteiten die bij dit apparaat worden getoond. Entiteiten die al bij het apparaat horen, worden niet weergegeven. Verwijderde entiteiten keren terug naar hun oorspronkelijke apparaat.",
+                            "bulk_entities": "Toe te voegen entiteit-ID's, gescheiden door komma's of nieuwe regels. Jokertekens zoals sensor.inverter_* voegen alle overeenkomende entiteiten toe. Entiteiten die al bij het apparaat horen, worden overgeslagen."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Gekoppelde apparaten",
+                        "description": "Toon andere apparaten, bijv. hetzelfde apparaat dat via een andere integratie is toegevoegd, als gekoppelde apparaten op de apparaatpagina. De apparaten en hun entiteiten blijven gescheiden.",
+                        "data": {
+                            "linked_device_ids": "Gekoppelde apparaten"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "De apparaten die aan dit apparaat worden gekoppeld. Ze moeten afkomstig zijn van een andere integratie-invoer dan dit apparaat, meerdere apparaten van dezelfde integratie kunnen worden gekoppeld. Een apparaat hier verwijderen ontkoppelt het."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Verbindingen",
+                        "description": "Voeg verbindingen zoals een MAC-adres toe aan het apparaat. Andere integraties herkennen het apparaat daaraan, bijv. device trackers van routers, en apparaten met dezelfde verbinding worden als gekoppelde apparaten getoond.",
+                        "data": {
+                            "connections": "Verbindingen"
+                        },
+                        "data_description": {
+                            "connections": "De verbindingen die aan het apparaat worden toegevoegd. De bestaande verbindingen blijven behouden. Een verbinding hier verwijderen verwijdert haar van het apparaat."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Entiteitkenmerken",
+                        "description": "Gewijzigde kenmerken blijven behouden, ook als de integratie die de entiteit levert ze bijwerkt. Zet een veld terug naar de oorspronkelijke waarde om het niet langer te wijzigen.",
+                        "data": {
+                            "device_id": "Apparaat",
+                            "entity_category": "Entiteitcategorie"
+                        },
+                        "data_description": {
+                            "device_id": "Het apparaat waartoe deze entiteit behoort",
+                            "entity_category": "Configuratie- en diagnose-entiteiten worden apart getoond op de apparaatpagina"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Samen te voegen apparaten",
+                        "description": "Alle entiteiten van deze apparaten worden naar het apparaat verplaatst, ook entiteiten die later worden toegevoegd",
+                        "data": {
+                            "merge_device_ids": "Samen te voegen apparaten"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "De apparaten waarvan de entiteiten naar het apparaat worden verplaatst. De apparaten zelf blijven behouden, een apparaat hier verwijderen verplaatst de entiteiten terug."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Apparaat",
+                "entity": "Entiteit",
+                "merge": "Samenvoegen"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Geen",
+                "config": "Configuratie",
+                "diagnostic": "Diagnose"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Apparaat",
+                "service": "Dienst"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Type",
+                    "description": "Het type van de verbinding"
+                },
+                "value": {
+                    "name": "Waarde",
+                    "description": "Het adres, bijv. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "Aanpassing \"{title}\" verwijst naar ontbrekende apparaten of entiteiten",
+            "description": "De aanpassing \"{title}\" verwijst naar de volgende apparaten of entiteiten die niet bestaan: {references}\n\nDe betreffende wijzigingen worden niet toegepast. Als een apparaat of entiteit bewust is verwijderd, bewerk of verwijder dan de aanpassing. Anders wordt dit probleem automatisch opgelost zodra het weer beschikbaar is."
+        }
+    }
+}

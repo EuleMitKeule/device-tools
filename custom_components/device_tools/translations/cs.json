@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Pro tento prvek již existuje úprava tohoto typu. Upravte místo toho stávající úpravu.",
+            "already_in_progress": "Pro toto zařízení nebo entitu je již otevřen dialog. Nejprve ho dokončete nebo zavřete."
+        },
+        "error": {
+            "entry_not_found": "Vybrané zařízení nebo entita neexistuje",
+            "child_device": "Vybrané zařízení je součástí jiného zařízení a nelze ho změnit, vyberte místo toho nadřazené zařízení",
+            "cannot_merge_into_itself": "Zařízení nelze sloučit se sebou samým",
+            "no_devices_to_merge": "Vyberte alespoň jedno zařízení ke sloučení",
+            "device_already_merged": "Jedno z vybraných zařízení je již sloučeno s jiným zařízením",
+            "merge_chain": "Zařízení nelze sloučit se zařízením, které je samo sloučeno s jiným zařízením",
+            "invalid_configuration_url": "Konfigurační URL musí začínat http://, https:// nebo homeassistant://",
+            "via_device_is_device": "Zařízení nemůže být připojeno přes sebe samé",
+            "bulk_entities_not_found": "Následující entity nebo vzory neodpovídají žádné entitě: {entities}",
+            "cannot_link_to_itself": "Zařízení nelze propojit se sebou samým",
+            "linked_devices_same_config_entry": "Propojené zařízení musí pocházet z jiné položky integrace než toto zařízení",
+            "invalid_connection": "Jedno z připojení je neplatné, adresy MAC a Bluetooth musí mít 6 hexadecimálních bajtů, např. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Jedno z připojení již patří jinému zařízení stejné položky integrace"
+        },
+        "step": {
+            "user": {
+                "title": "Přidat úpravu",
+                "description": "Co chcete udělat?",
+                "menu_options": {
+                    "device": "Změnit zařízení a přiřadit mu entity",
+                    "create_device": "Vytvořit nové zařízení a přiřadit mu entity",
+                    "entity": "Změnit entitu",
+                    "merge": "Sloučit zařízení"
+                }
+            },
+            "device": {
+                "title": "Změnit zařízení",
+                "description": "Vyberte zařízení, které chcete změnit",
+                "data": {
+                    "modification_entry_id": "Zařízení"
+                }
+            },
+            "merge": {
+                "title": "Sloučit zařízení",
+                "description": "Vyberte zařízení, se kterým se mají ostatní zařízení sloučit",
+                "data": {
+                    "modification_entry_id": "Zařízení"
+                }
+            },
+            "entity": {
+                "title": "Změnit entitu",
+                "description": "Vyberte entitu, kterou chcete změnit",
+                "data": {
+                    "modification_entry_id": "Entita"
+                }
+            },
+            "create_device": {
+                "title": "Vytvořit zařízení",
+                "description": "Zadejte název nového zařízení",
+                "data": {
+                    "modification_entry_name": "Název"
+                }
+            },
+            "modify_device": {
+                "title": "Změnit {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Atributy zařízení",
+                        "description": "Změněné atributy zůstanou zachovány, i když je integrace poskytující zařízení aktualizuje. Vraťte pole na původní hodnotu, abyste ho přestali měnit.",
+                        "data": {
+                            "manufacturer": "Výrobce",
+                            "model": "Model",
+                            "model_id": "ID modelu",
+                            "sw_version": "Verze softwaru",
+                            "hw_version": "Verze hardwaru",
+                            "serial_number": "Sériové číslo",
+                            "via_device_id": "Připojeno přes",
+                            "configuration_url": "Konfigurační URL",
+                            "entry_type": "Typ položky"
+                        },
+                        "data_description": {
+                            "manufacturer": "Výrobce zařízení",
+                            "model": "Název modelu zařízení",
+                            "model_id": "Identifikátor modelu zařízení",
+                            "sw_version": "Verze softwaru zařízení",
+                            "hw_version": "Verze hardwaru zařízení",
+                            "serial_number": "Sériové číslo zařízení",
+                            "via_device_id": "Zařízení, přes které je toto zařízení připojeno, např. hub nebo most",
+                            "configuration_url": "URL pro konfiguraci zařízení, např. https://192.168.1.10",
+                            "entry_type": "Pro zařízení, která nejsou fyzická, např. online služby, zvolte Služba"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entity",
+                        "description": "Přesunout do tohoto zařízení entity jiných zařízení nebo entity bez zařízení",
+                        "data": {
+                            "assigned_entities": "Přiřazené entity",
+                            "bulk_entities": "Vložit entity"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Entity zobrazené u tohoto zařízení. Entity, které již k zařízení patří, nejsou uvedeny. Odebrané entity se vrátí ke svému původnímu zařízení.",
+                            "bulk_entities": "ID entit k přidání, oddělená čárkami nebo novými řádky. Zástupné znaky jako sensor.inverter_* přidají všechny odpovídající entity. Entity, které již k zařízení patří, se přeskočí."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Propojená zařízení",
+                        "description": "Zobrazit jiná zařízení, např. stejné zařízení přidané jinou integrací, jako propojená zařízení na stránce zařízení. Zařízení a jejich entity zůstávají oddělené.",
+                        "data": {
+                            "linked_device_ids": "Propojená zařízení"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Zařízení, která se mají propojit s tímto zařízením. Musí pocházet z jiné položky integrace než toto zařízení, propojit lze více zařízení stejné integrace. Odebráním zařízení zde se propojení zruší."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Připojení",
+                        "description": "Přidejte zařízení připojení, jako je adresa MAC. Jiné integrace podle nich zařízení rozpoznají, např. sledování zařízení v routerech, a zařízení se stejným připojením se zobrazí jako propojená zařízení.",
+                        "data": {
+                            "connections": "Připojení"
+                        },
+                        "data_description": {
+                            "connections": "Připojení přidaná k zařízení. Jeho stávající připojení zůstanou zachována. Odebráním připojení zde se odebere ze zařízení."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "Změnit {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Atributy entity",
+                        "description": "Změněné atributy zůstanou zachovány, i když je integrace poskytující entitu aktualizuje. Vraťte pole na původní hodnotu, abyste ho přestali měnit.",
+                        "data": {
+                            "device_id": "Zařízení",
+                            "entity_category": "Kategorie entity"
+                        },
+                        "data_description": {
+                            "device_id": "Zařízení, ke kterému tato entita patří",
+                            "entity_category": "Konfigurační a diagnostické entity se na stránce zařízení zobrazují zvlášť"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Sloučit zařízení do {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Zařízení ke sloučení",
+                        "description": "Všechny entity těchto zařízení se přesunou do zařízení, včetně entit, které jim budou přidány později",
+                        "data": {
+                            "merge_device_ids": "Zařízení ke sloučení"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Zařízení, jejichž entity se přesunou do zařízení. Samotná zařízení zůstanou zachována, odebráním zařízení zde se jeho entity vrátí zpět."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "Vybrané zařízení nebo entita neexistuje",
+            "child_device": "Vybrané zařízení je součástí jiného zařízení a nelze ho změnit, vyberte místo toho nadřazené zařízení",
+            "cannot_merge_into_itself": "Zařízení nelze sloučit se sebou samým",
+            "no_devices_to_merge": "Vyberte alespoň jedno zařízení ke sloučení",
+            "device_already_merged": "Jedno z vybraných zařízení je již sloučeno s jiným zařízením",
+            "merge_chain": "Zařízení nelze sloučit se zařízením, které je samo sloučeno s jiným zařízením",
+            "invalid_configuration_url": "Konfigurační URL musí začínat http://, https:// nebo homeassistant://",
+            "via_device_is_device": "Zařízení nemůže být připojeno přes sebe samé",
+            "bulk_entities_not_found": "Následující entity nebo vzory neodpovídají žádné entitě: {entities}",
+            "cannot_link_to_itself": "Zařízení nelze propojit se sebou samým",
+            "linked_devices_same_config_entry": "Propojené zařízení musí pocházet z jiné položky integrace než toto zařízení",
+            "invalid_connection": "Jedno z připojení je neplatné, adresy MAC a Bluetooth musí mít 6 hexadecimálních bajtů, např. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Jedno z připojení již patří jinému zařízení stejné položky integrace"
+        },
+        "step": {
+            "init": {
+                "title": "Upravit úpravu",
+                "sections": {
+                    "information": {
+                        "name": "Informace",
+                        "description": "Co tato úprava mění",
+                        "data": {
+                            "modification_type": "Typ úpravy",
+                            "modification_entry": "Upravené zařízení nebo entita"
+                        },
+                        "data_description": {
+                            "modification_type": "Typ této úpravy, nelze ho změnit",
+                            "modification_entry": "Zařízení nebo entita měněné touto úpravou, nelze je změnit"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Atributy zařízení",
+                        "description": "Změněné atributy zůstanou zachovány, i když je integrace poskytující zařízení aktualizuje. Vraťte pole na původní hodnotu, abyste ho přestali měnit.",
+                        "data": {
+                            "manufacturer": "Výrobce",
+                            "model": "Model",
+                            "model_id": "ID modelu",
+                            "sw_version": "Verze softwaru",
+                            "hw_version": "Verze hardwaru",
+                            "serial_number": "Sériové číslo",
+                            "via_device_id": "Připojeno přes",
+                            "configuration_url": "Konfigurační URL",
+                            "entry_type": "Typ položky"
+                        },
+                        "data_description": {
+                            "manufacturer": "Výrobce zařízení",
+                            "model": "Název modelu zařízení",
+                            "model_id": "Identifikátor modelu zařízení",
+                            "sw_version": "Verze softwaru zařízení",
+                            "hw_version": "Verze hardwaru zařízení",
+                            "serial_number": "Sériové číslo zařízení",
+                            "via_device_id": "Zařízení, přes které je toto zařízení připojeno, např. hub nebo most",
+                            "configuration_url": "URL pro konfiguraci zařízení, např. https://192.168.1.10",
+                            "entry_type": "Pro zařízení, která nejsou fyzická, např. online služby, zvolte Služba"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entity",
+                        "description": "Přesunout do tohoto zařízení entity jiných zařízení nebo entity bez zařízení",
+                        "data": {
+                            "assigned_entities": "Přiřazené entity",
+                            "bulk_entities": "Vložit entity"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Entity zobrazené u tohoto zařízení. Entity, které již k zařízení patří, nejsou uvedeny. Odebrané entity se vrátí ke svému původnímu zařízení.",
+                            "bulk_entities": "ID entit k přidání, oddělená čárkami nebo novými řádky. Zástupné znaky jako sensor.inverter_* přidají všechny odpovídající entity. Entity, které již k zařízení patří, se přeskočí."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Propojená zařízení",
+                        "description": "Zobrazit jiná zařízení, např. stejné zařízení přidané jinou integrací, jako propojená zařízení na stránce zařízení. Zařízení a jejich entity zůstávají oddělené.",
+                        "data": {
+                            "linked_device_ids": "Propojená zařízení"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Zařízení, která se mají propojit s tímto zařízením. Musí pocházet z jiné položky integrace než toto zařízení, propojit lze více zařízení stejné integrace. Odebráním zařízení zde se propojení zruší."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Připojení",
+                        "description": "Přidejte zařízení připojení, jako je adresa MAC. Jiné integrace podle nich zařízení rozpoznají, např. sledování zařízení v routerech, a zařízení se stejným připojením se zobrazí jako propojená zařízení.",
+                        "data": {
+                            "connections": "Připojení"
+                        },
+                        "data_description": {
+                            "connections": "Připojení přidaná k zařízení. Jeho stávající připojení zůstanou zachována. Odebráním připojení zde se odebere ze zařízení."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Atributy entity",
+                        "description": "Změněné atributy zůstanou zachovány, i když je integrace poskytující entitu aktualizuje. Vraťte pole na původní hodnotu, abyste ho přestali měnit.",
+                        "data": {
+                            "device_id": "Zařízení",
+                            "entity_category": "Kategorie entity"
+                        },
+                        "data_description": {
+                            "device_id": "Zařízení, ke kterému tato entita patří",
+                            "entity_category": "Konfigurační a diagnostické entity se na stránce zařízení zobrazují zvlášť"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Zařízení ke sloučení",
+                        "description": "Všechny entity těchto zařízení se přesunou do zařízení, včetně entit, které jim budou přidány později",
+                        "data": {
+                            "merge_device_ids": "Zařízení ke sloučení"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Zařízení, jejichž entity se přesunou do zařízení. Samotná zařízení zůstanou zachována, odebráním zařízení zde se jeho entity vrátí zpět."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Zařízení",
+                "entity": "Entita",
+                "merge": "Sloučení"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Žádná",
+                "config": "Konfigurace",
+                "diagnostic": "Diagnostika"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Zařízení",
+                "service": "Služba"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Typ",
+                    "description": "Typ připojení"
+                },
+                "value": {
+                    "name": "Hodnota",
+                    "description": "Adresa, např. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "Úprava „{title}“ odkazuje na chybějící zařízení nebo entity",
+            "description": "Úprava „{title}“ odkazuje na následující zařízení nebo entity, které neexistují: {references}\n\nDotčené změny se nepoužijí. Pokud bylo zařízení nebo entita odstraněna záměrně, upravte nebo smažte úpravu. Jinak se tento problém vyřeší automaticky, jakmile bude opět k dispozici."
+        }
+    }
+}

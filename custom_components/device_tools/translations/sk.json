@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Pre tento prvok už existuje úprava tohto typu. Upravte namiesto toho existujúcu úpravu.",
+            "already_in_progress": "Pre toto zariadenie alebo entitu je už otvorený dialóg. Najprv ho dokončite alebo zatvorte."
+        },
+        "error": {
+            "entry_not_found": "Vybrané zariadenie alebo entita neexistuje",
+            "child_device": "Vybrané zariadenie je súčasťou iného zariadenia a nedá sa zmeniť, vyberte namiesto toho nadradené zariadenie",
+            "cannot_merge_into_itself": "Zariadenie nemožno zlúčiť so sebou samým",
+            "no_devices_to_merge": "Vyberte aspoň jedno zariadenie na zlúčenie",
+            "device_already_merged": "Jedno z vybraných zariadení je už zlúčené s iným zariadením",
+            "merge_chain": "Zariadenia nemožno zlúčiť so zariadením, ktoré je samo zlúčené s iným zariadením",
+            "invalid_configuration_url": "Konfiguračná URL musí začínať http://, https:// alebo homeassistant://",
+            "via_device_is_device": "Zariadenie nemôže byť pripojené cez seba samé",
+            "bulk_entities_not_found": "Nasledujúce entity alebo vzory nezodpovedajú žiadnej entite: {entities}",
+            "cannot_link_to_itself": "Zariadenie nemožno prepojiť so sebou samým",
+            "linked_devices_same_config_entry": "Prepojené zariadenie musí pochádzať z inej položky integrácie ako toto zariadenie",
+            "invalid_connection": "Jedno z pripojení je neplatné, adresy MAC a Bluetooth musia mať 6 hexadecimálnych bajtov, napr. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Jedno z pripojení už patrí inému zariadeniu tej istej položky integrácie"
+        },
+        "step": {
+            "user": {
+                "title": "Pridať úpravu",
+                "description": "Čo chcete urobiť?",
+                "menu_options": {
+                    "device": "Zmeniť zariadenie a priradiť mu entity",
+                    "create_device": "Vytvoriť nové zariadenie a priradiť mu entity",
+                    "entity": "Zmeniť entitu",
+                    "merge": "Zlúčiť zariadenia"
+                }
+            },
+            "device": {
+                "title": "Zmeniť zariadenie",
+                "description": "Vyberte zariadenie, ktoré chcete zmeniť",
+                "data": {
+                    "modification_entry_id": "Zariadenie"
+                }
+            },
+            "merge": {
+                "title": "Zlúčiť zariadenia",
+                "description": "Vyberte zariadenie, s ktorým sa majú ostatné zariadenia zlúčiť",
+                "data": {
+                    "modification_entry_id": "Zariadenie"
+                }
+            },
+            "entity": {
+                "title": "Zmeniť entitu",
+                "description": "Vyberte entitu, ktorú chcete zmeniť",
+                "data": {
+                    "modification_entry_id": "Entita"
+                }
+            },
+            "create_device": {
+                "title": "Vytvoriť zariadenie",
+                "description": "Zadajte názov nového zariadenia",
+                "data": {
+                    "modification_entry_name": "Názov"
+                }
+            },
+            "modify_device": {
+                "title": "Zmeniť {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Atribúty zariadenia",
+                        "description": "Zmenené atribúty sa zachovajú, aj keď ich integrácia poskytujúca zariadenie aktualizuje. Vráťte pole na pôvodnú hodnotu, aby ste ho prestali meniť.",
+                        "data": {
+                            "manufacturer": "Výrobca",
+                            "model": "Model",
+                            "model_id": "ID modelu",
+                            "sw_version": "Verzia softvéru",
+                            "hw_version": "Verzia hardvéru",
+                            "serial_number": "Sériové číslo",
+                            "via_device_id": "Pripojené cez",
+                            "configuration_url": "Konfiguračná URL",
+                            "entry_type": "Typ položky"
+                        },
+                        "data_description": {
+                            "manufacturer": "Výrobca zariadenia",
+                            "model": "Názov modelu zariadenia",
+                            "model_id": "Identifikátor modelu zariadenia",
+                            "sw_version": "Verzia softvéru zariadenia",
+                            "hw_version": "Verzia hardvéru zariadenia",
+                            "serial_number": "Sériové číslo zariadenia",
+                            "via_device_id": "Zariadenie, cez ktoré je toto zariadenie pripojené, napr. hub alebo most",
+                            "configuration_url": "URL na konfiguráciu zariadenia, napr. https://192.168.1.10",
+                            "entry_type": "Pre zariadenia, ktoré nie sú fyzické, napr. online služby, zvoľte Služba"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entity",
+                        "description": "Presunúť do tohto zariadenia entity iných zariadení alebo entity bez zariadenia",
+                        "data": {
+                            "assigned_entities": "Priradené entity",
+                            "bulk_entities": "Vložiť entity"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Entity zobrazené pri tomto zariadení. Entity, ktoré už k zariadeniu patria, nie sú uvedené. Odstránené entity sa vrátia k svojmu pôvodnému zariadeniu.",
+                            "bulk_entities": "ID entít na pridanie, oddelené čiarkami alebo novými riadkami. Zástupné znaky ako sensor.inverter_* pridajú všetky zodpovedajúce entity. Entity, ktoré už k zariadeniu patria, sa preskočia."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Prepojené zariadenia",
+                        "description": "Zobraziť iné zariadenia, napr. to isté zariadenie pridané inou integráciou, ako prepojené zariadenia na stránke zariadenia. Zariadenia a ich entity zostávajú oddelené.",
+                        "data": {
+                            "linked_device_ids": "Prepojené zariadenia"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Zariadenia, ktoré sa majú prepojiť s týmto zariadením. Musia pochádzať z inej položky integrácie ako toto zariadenie, prepojiť možno viacero zariadení tej istej integrácie. Odstránením zariadenia tu sa prepojenie zruší."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Pripojenia",
+                        "description": "Pridajte zariadeniu pripojenia, napríklad adresu MAC. Iné integrácie podľa nich zariadenie rozpoznajú, napr. sledovanie zariadení v routeroch, a zariadenia s rovnakým pripojením sa zobrazia ako prepojené zariadenia.",
+                        "data": {
+                            "connections": "Pripojenia"
+                        },
+                        "data_description": {
+                            "connections": "Pripojenia pridané k zariadeniu. Jeho existujúce pripojenia sa zachovajú. Odstránením pripojenia tu sa odstráni zo zariadenia."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "Zmeniť {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Atribúty entity",
+                        "description": "Zmenené atribúty sa zachovajú, aj keď ich integrácia poskytujúca entitu aktualizuje. Vráťte pole na pôvodnú hodnotu, aby ste ho prestali meniť.",
+                        "data": {
+                            "device_id": "Zariadenie",
+                            "entity_category": "Kategória entity"
+                        },
+                        "data_description": {
+                            "device_id": "Zariadenie, ku ktorému táto entita patrí",
+                            "entity_category": "Konfiguračné a diagnostické entity sa na stránke zariadenia zobrazujú samostatne"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Zlúčiť zariadenia do {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Zariadenia na zlúčenie",
+                        "description": "Všetky entity týchto zariadení sa presunú do zariadenia, vrátane entít, ktoré im budú pridané neskôr",
+                        "data": {
+                            "merge_device_ids": "Zariadenia na zlúčenie"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Zariadenia, ktorých entity sa presunú do zariadenia. Samotné zariadenia sa zachovajú, odstránením zariadenia tu sa jeho entity vrátia späť."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "Vybrané zariadenie alebo entita neexistuje",
+            "child_device": "Vybrané zariadenie je súčasťou iného zariadenia a nedá sa zmeniť, vyberte namiesto toho nadradené zariadenie",
+            "cannot_merge_into_itself": "Zariadenie nemožno zlúčiť so sebou samým",
+            "no_devices_to_merge": "Vyberte aspoň jedno zariadenie na zlúčenie",
+            "device_already_merged": "Jedno z vybraných zariadení je už zlúčené s iným zariadením",
+            "merge_chain": "Zariadenia nemožno zlúčiť so zariadením, ktoré je samo zlúčené s iným zariadením",
+            "invalid_configuration_url": "Konfiguračná URL musí začínať http://, https:// alebo homeassistant://",
+            "via_device_is_device": "Zariadenie nemôže byť pripojené cez seba samé",
+            "bulk_entities_not_found": "Nasledujúce entity alebo vzory nezodpovedajú žiadnej entite: {entities}",
+            "cannot_link_to_itself": "Zariadenie nemožno prepojiť so sebou samým",
+            "linked_devices_same_config_entry": "Prepojené zariadenie musí pochádzať z inej položky integrácie ako toto zariadenie",
+            "invalid_connection": "Jedno z pripojení je neplatné, adresy MAC a Bluetooth musia mať 6 hexadecimálnych bajtov, napr. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Jedno z pripojení už patrí inému zariadeniu tej istej položky integrácie"
+        },
+        "step": {
+            "init": {
+                "title": "Upraviť úpravu",
+                "sections": {
+                    "information": {
+                        "name": "Informácie",
+                        "description": "Čo táto úprava mení",
+                        "data": {
+                            "modification_type": "Typ úpravy",
+                            "modification_entry": "Upravené zariadenie alebo entita"
+                        },
+                        "data_description": {
+                            "modification_type": "Typ tejto úpravy, nedá sa zmeniť",
+                            "modification_entry": "Zariadenie alebo entita menené touto úpravou, nedajú sa zmeniť"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Atribúty zariadenia",
+                        "description": "Zmenené atribúty sa zachovajú, aj keď ich integrácia poskytujúca zariadenie aktualizuje. Vráťte pole na pôvodnú hodnotu, aby ste ho prestali meniť.",
+                        "data": {
+                            "manufacturer": "Výrobca",
+                            "model": "Model",
+                            "model_id": "ID modelu",
+                            "sw_version": "Verzia softvéru",
+                            "hw_version": "Verzia hardvéru",
+                            "serial_number": "Sériové číslo",
+                            "via_device_id": "Pripojené cez",
+                            "configuration_url": "Konfiguračná URL",
+                            "entry_type": "Typ položky"
+                        },
+                        "data_description": {
+                            "manufacturer": "Výrobca zariadenia",
+                            "model": "Názov modelu zariadenia",
+                            "model_id": "Identifikátor modelu zariadenia",
+                            "sw_version": "Verzia softvéru zariadenia",
+                            "hw_version": "Verzia hardvéru zariadenia",
+                            "serial_number": "Sériové číslo zariadenia",
+                            "via_device_id": "Zariadenie, cez ktoré je toto zariadenie pripojené, napr. hub alebo most",
+                            "configuration_url": "URL na konfiguráciu zariadenia, napr. https://192.168.1.10",
+                            "entry_type": "Pre zariadenia, ktoré nie sú fyzické, napr. online služby, zvoľte Služba"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entity",
+                        "description": "Presunúť do tohto zariadenia entity iných zariadení alebo entity bez zariadenia",
+                        "data": {
+                            "assigned_entities": "Priradené entity",
+                            "bulk_entities": "Vložiť entity"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Entity zobrazené pri tomto zariadení. Entity, ktoré už k zariadeniu patria, nie sú uvedené. Odstránené entity sa vrátia k svojmu pôvodnému zariadeniu.",
+                            "bulk_entities": "ID entít na pridanie, oddelené čiarkami alebo novými riadkami. Zástupné znaky ako sensor.inverter_* pridajú všetky zodpovedajúce entity. Entity, ktoré už k zariadeniu patria, sa preskočia."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Prepojené zariadenia",
+                        "description": "Zobraziť iné zariadenia, napr. to isté zariadenie pridané inou integráciou, ako prepojené zariadenia na stránke zariadenia. Zariadenia a ich entity zostávajú oddelené.",
+                        "data": {
+                            "linked_device_ids": "Prepojené zariadenia"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Zariadenia, ktoré sa majú prepojiť s týmto zariadením. Musia pochádzať z inej položky integrácie ako toto zariadenie, prepojiť možno viacero zariadení tej istej integrácie. Odstránením zariadenia tu sa prepojenie zruší."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Pripojenia",
+                        "description": "Pridajte zariadeniu pripojenia, napríklad adresu MAC. Iné integrácie podľa nich zariadenie rozpoznajú, napr. sledovanie zariadení v routeroch, a zariadenia s rovnakým pripojením sa zobrazia ako prepojené zariadenia.",
+                        "data": {
+                            "connections": "Pripojenia"
+                        },
+                        "data_description": {
+                            "connections": "Pripojenia pridané k zariadeniu. Jeho existujúce pripojenia sa zachovajú. Odstránením pripojenia tu sa odstráni zo zariadenia."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Atribúty entity",
+                        "description": "Zmenené atribúty sa zachovajú, aj keď ich integrácia poskytujúca entitu aktualizuje. Vráťte pole na pôvodnú hodnotu, aby ste ho prestali meniť.",
+                        "data": {
+                            "device_id": "Zariadenie",
+                            "entity_category": "Kategória entity"
+                        },
+                        "data_description": {
+                            "device_id": "Zariadenie, ku ktorému táto entita patrí",
+                            "entity_category": "Konfiguračné a diagnostické entity sa na stránke zariadenia zobrazujú samostatne"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Zariadenia na zlúčenie",
+                        "description": "Všetky entity týchto zariadení sa presunú do zariadenia, vrátane entít, ktoré im budú pridané neskôr",
+                        "data": {
+                            "merge_device_ids": "Zariadenia na zlúčenie"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Zariadenia, ktorých entity sa presunú do zariadenia. Samotné zariadenia sa zachovajú, odstránením zariadenia tu sa jeho entity vrátia späť."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Zariadenie",
+                "entity": "Entita",
+                "merge": "Zlúčenie"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Žiadna",
+                "config": "Konfigurácia",
+                "diagnostic": "Diagnostika"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Zariadenie",
+                "service": "Služba"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Typ",
+                    "description": "Typ pripojenia"
+                },
+                "value": {
+                    "name": "Hodnota",
+                    "description": "Adresa, napr. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "Úprava „{title}“ odkazuje na chýbajúce zariadenia alebo entity",
+            "description": "Úprava „{title}“ odkazuje na nasledujúce zariadenia alebo entity, ktoré neexistujú: {references}\n\nDotknuté zmeny sa nepoužijú. Ak bolo zariadenie alebo entita odstránená zámerne, upravte alebo odstráňte úpravu. Inak sa tento problém vyrieši automaticky, hneď ako bude opäť k dispozícii."
+        }
+    }
+}

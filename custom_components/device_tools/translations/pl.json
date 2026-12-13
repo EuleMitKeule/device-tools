@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Dla tego elementu istnieje już modyfikacja tego typu. Zamiast tego edytuj istniejącą modyfikację.",
+            "already_in_progress": "Okno dialogowe dla tego urządzenia lub tej encji jest już otwarte. Najpierw je dokończ lub zamknij."
+        },
+        "error": {
+            "entry_not_found": "Wybrane urządzenie lub encja nie istnieje",
+            "child_device": "Wybrane urządzenie jest częścią innego urządzenia i nie może zostać zmienione, wybierz zamiast tego urządzenie nadrzędne",
+            "cannot_merge_into_itself": "Urządzenia nie można scalić z samym sobą",
+            "no_devices_to_merge": "Wybierz co najmniej jedno urządzenie do scalenia",
+            "device_already_merged": "Jedno z wybranych urządzeń jest już scalone z innym urządzeniem",
+            "merge_chain": "Nie można scalać urządzeń z urządzeniem, które samo jest scalone z innym urządzeniem",
+            "invalid_configuration_url": "Adres URL konfiguracji musi zaczynać się od http://, https:// lub homeassistant://",
+            "via_device_is_device": "Urządzenie nie może być podłączone przez samo siebie",
+            "bulk_entities_not_found": "Następujące encje lub wzorce nie pasują do żadnej encji: {entities}",
+            "cannot_link_to_itself": "Urządzenia nie można powiązać z samym sobą",
+            "linked_devices_same_config_entry": "Powiązane urządzenie musi pochodzić z innego wpisu integracji niż to urządzenie",
+            "invalid_connection": "Jedno z połączeń jest nieprawidłowe, adresy MAC i Bluetooth muszą składać się z 6 bajtów szesnastkowych, np. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Jedno z połączeń należy już do innego urządzenia z tego samego wpisu integracji"
+        },
+        "step": {
+            "user": {
+                "title": "Dodaj modyfikację",
+                "description": "Co chcesz zrobić?",
+                "menu_options": {
+                    "device": "Zmienić urządzenie i przypisać do niego encje",
+                    "create_device": "Utworzyć nowe urządzenie i przypisać do niego encje",
+                    "entity": "Zmienić encję",
+                    "merge": "Scalić urządzenia"
+                }
+            },
+            "device": {
+                "title": "Zmień urządzenie",
+                "description": "Wybierz urządzenie, które chcesz zmienić",
+                "data": {
+                    "modification_entry_id": "Urządzenie"
+                }
+            },
+            "merge": {
+                "title": "Scalić urządzenia",
+                "description": "Wybierz urządzenie, z którym mają zostać scalone pozostałe urządzenia",
+                "data": {
+                    "modification_entry_id": "Urządzenie"
+                }
+            },
+            "entity": {
+                "title": "Zmienić encję",
+                "description": "Wybierz encję, którą chcesz zmienić",
+                "data": {
+                    "modification_entry_id": "Encja"
+                }
+            },
+            "create_device": {
+                "title": "Utwórz urządzenie",
+                "description": "Wpisz nazwę nowego urządzenia",
+                "data": {
+                    "modification_entry_name": "Nazwa"
+                }
+            },
+            "modify_device": {
+                "title": "Zmień {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Atrybuty urządzenia",
+                        "description": "Zmienione atrybuty są zachowywane nawet wtedy, gdy integracja dostarczająca urządzenie je aktualizuje. Przywróć pierwotną wartość pola, aby przestać je zmieniać.",
+                        "data": {
+                            "manufacturer": "Producent",
+                            "model": "Model",
+                            "model_id": "ID modelu",
+                            "sw_version": "Wersja oprogramowania",
+                            "hw_version": "Wersja sprzętu",
+                            "serial_number": "Numer seryjny",
+                            "via_device_id": "Połączone przez",
+                            "configuration_url": "Adres URL konfiguracji",
+                            "entry_type": "Typ wpisu"
+                        },
+                        "data_description": {
+                            "manufacturer": "Producent urządzenia",
+                            "model": "Nazwa modelu urządzenia",
+                            "model_id": "Identyfikator modelu urządzenia",
+                            "sw_version": "Wersja oprogramowania urządzenia",
+                            "hw_version": "Wersja sprzętu urządzenia",
+                            "serial_number": "Numer seryjny urządzenia",
+                            "via_device_id": "Urządzenie, przez które to urządzenie jest podłączone, np. hub lub mostek",
+                            "configuration_url": "Adres URL do konfiguracji urządzenia, np. https://192.168.1.10",
+                            "entry_type": "Wybierz Usługa dla urządzeń, które nie są fizyczne, np. usług online"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Encje",
+                        "description": "Przenieś do tego urządzenia encje innych urządzeń lub encje bez urządzenia",
+                        "data": {
+                            "assigned_entities": "Przypisane encje",
+                            "bulk_entities": "Wklej encje"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Encje wyświetlane przy tym urządzeniu. Encje, które już należą do urządzenia, nie są wymienione. Usunięte encje wracają do swojego pierwotnego urządzenia.",
+                            "bulk_entities": "Identyfikatory encji do dodania, oddzielone przecinkami lub nowymi wierszami. Symbole wieloznaczne, takie jak sensor.inverter_*, dodają wszystkie pasujące encje. Encje, które już należą do urządzenia, są pomijane."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Powiązane urządzenia",
+                        "description": "Pokaż inne urządzenia, np. to samo urządzenie dodane przez inną integrację, jako powiązane urządzenia na stronie urządzenia. Urządzenia i ich encje pozostają oddzielne.",
+                        "data": {
+                            "linked_device_ids": "Powiązane urządzenia"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Urządzenia do powiązania z tym urządzeniem. Muszą pochodzić z innego wpisu integracji niż to urządzenie, można powiązać kilka urządzeń tej samej integracji. Usunięcie urządzenia tutaj usuwa powiązanie."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Połączenia",
+                        "description": "Dodaj do urządzenia połączenia, takie jak adres MAC. Inne integracje rozpoznają po nich urządzenie, np. device trackery routerów, a urządzenia z tym samym połączeniem są wyświetlane jako powiązane urządzenia.",
+                        "data": {
+                            "connections": "Połączenia"
+                        },
+                        "data_description": {
+                            "connections": "Połączenia dodane do urządzenia. Jego istniejące połączenia są zachowywane. Usunięcie połączenia tutaj usuwa je z urządzenia."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "Zmień {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Atrybuty encji",
+                        "description": "Zmienione atrybuty są zachowywane nawet wtedy, gdy integracja dostarczająca encję je aktualizuje. Przywróć pierwotną wartość pola, aby przestać je zmieniać.",
+                        "data": {
+                            "device_id": "Urządzenie",
+                            "entity_category": "Kategoria encji"
+                        },
+                        "data_description": {
+                            "device_id": "Urządzenie, do którego należy ta encja",
+                            "entity_category": "Encje konfiguracyjne i diagnostyczne są wyświetlane osobno na stronie urządzenia"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Scal urządzenia z {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Urządzenia do scalenia",
+                        "description": "Wszystkie encje tych urządzeń są przenoszone do urządzenia, łącznie z encjami dodanymi do nich później",
+                        "data": {
+                            "merge_device_ids": "Urządzenia do scalenia"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Urządzenia, których encje są przenoszone do urządzenia. Same urządzenia są zachowywane, usunięcie urządzenia tutaj przenosi jego encje z powrotem."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "Wybrane urządzenie lub encja nie istnieje",
+            "child_device": "Wybrane urządzenie jest częścią innego urządzenia i nie może zostać zmienione, wybierz zamiast tego urządzenie nadrzędne",
+            "cannot_merge_into_itself": "Urządzenia nie można scalić z samym sobą",
+            "no_devices_to_merge": "Wybierz co najmniej jedno urządzenie do scalenia",
+            "device_already_merged": "Jedno z wybranych urządzeń jest już scalone z innym urządzeniem",
+            "merge_chain": "Nie można scalać urządzeń z urządzeniem, które samo jest scalone z innym urządzeniem",
+            "invalid_configuration_url": "Adres URL konfiguracji musi zaczynać się od http://, https:// lub homeassistant://",
+            "via_device_is_device": "Urządzenie nie może być podłączone przez samo siebie",
+            "bulk_entities_not_found": "Następujące encje lub wzorce nie pasują do żadnej encji: {entities}",
+            "cannot_link_to_itself": "Urządzenia nie można powiązać z samym sobą",
+            "linked_devices_same_config_entry": "Powiązane urządzenie musi pochodzić z innego wpisu integracji niż to urządzenie",
+            "invalid_connection": "Jedno z połączeń jest nieprawidłowe, adresy MAC i Bluetooth muszą składać się z 6 bajtów szesnastkowych, np. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Jedno z połączeń należy już do innego urządzenia z tego samego wpisu integracji"
+        },
+        "step": {
+            "init": {
+                "title": "Edytuj modyfikację",
+                "sections": {
+                    "information": {
+                        "name": "Informacje",
+                        "description": "Co zmienia ta modyfikacja",
+                        "data": {
+                            "modification_type": "Typ modyfikacji",
+                            "modification_entry": "Zmieniane urządzenie lub encja"
+                        },
+                        "data_description": {
+                            "modification_type": "Typ tej modyfikacji, nie można go zmienić",
+                            "modification_entry": "Urządzenie lub encja zmieniane przez tę modyfikację, nie można ich zmienić"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Atrybuty urządzenia",
+                        "description": "Zmienione atrybuty są zachowywane nawet wtedy, gdy integracja dostarczająca urządzenie je aktualizuje. Przywróć pierwotną wartość pola, aby przestać je zmieniać.",
+                        "data": {
+                            "manufacturer": "Producent",
+                            "model": "Model",
+                            "model_id": "ID modelu",
+                            "sw_version": "Wersja oprogramowania",
+                            "hw_version": "Wersja sprzętu",
+                            "serial_number": "Numer seryjny",
+                            "via_device_id": "Połączone przez",
+                            "configuration_url": "Adres URL konfiguracji",
+                            "entry_type": "Typ wpisu"
+                        },
+                        "data_description": {
+                            "manufacturer": "Producent urządzenia",
+                            "model": "Nazwa modelu urządzenia",
+                            "model_id": "Identyfikator modelu urządzenia",
+                            "sw_version": "Wersja oprogramowania urządzenia",
+                            "hw_version": "Wersja sprzętu urządzenia",
+                            "serial_number": "Numer seryjny urządzenia",
+                            "via_device_id": "Urządzenie, przez które to urządzenie jest podłączone, np. hub lub mostek",
+                            "configuration_url": "Adres URL do konfiguracji urządzenia, np. https://192.168.1.10",
+                            "entry_type": "Wybierz Usługa dla urządzeń, które nie są fizyczne, np. usług online"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Encje",
+                        "description": "Przenieś do tego urządzenia encje innych urządzeń lub encje bez urządzenia",
+                        "data": {
+                            "assigned_entities": "Przypisane encje",
+                            "bulk_entities": "Wklej encje"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Encje wyświetlane przy tym urządzeniu. Encje, które już należą do urządzenia, nie są wymienione. Usunięte encje wracają do swojego pierwotnego urządzenia.",
+                            "bulk_entities": "Identyfikatory encji do dodania, oddzielone przecinkami lub nowymi wierszami. Symbole wieloznaczne, takie jak sensor.inverter_*, dodają wszystkie pasujące encje. Encje, które już należą do urządzenia, są pomijane."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Powiązane urządzenia",
+                        "description": "Pokaż inne urządzenia, np. to samo urządzenie dodane przez inną integrację, jako powiązane urządzenia na stronie urządzenia. Urządzenia i ich encje pozostają oddzielne.",
+                        "data": {
+                            "linked_device_ids": "Powiązane urządzenia"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Urządzenia do powiązania z tym urządzeniem. Muszą pochodzić z innego wpisu integracji niż to urządzenie, można powiązać kilka urządzeń tej samej integracji. Usunięcie urządzenia tutaj usuwa powiązanie."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Połączenia",
+                        "description": "Dodaj do urządzenia połączenia, takie jak adres MAC. Inne integracje rozpoznają po nich urządzenie, np. device trackery routerów, a urządzenia z tym samym połączeniem są wyświetlane jako powiązane urządzenia.",
+                        "data": {
+                            "connections": "Połączenia"
+                        },
+                        "data_description": {
+                            "connections": "Połączenia dodane do urządzenia. Jego istniejące połączenia są zachowywane. Usunięcie połączenia tutaj usuwa je z urządzenia."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Atrybuty encji",
+                        "description": "Zmienione atrybuty są zachowywane nawet wtedy, gdy integracja dostarczająca encję je aktualizuje. Przywróć pierwotną wartość pola, aby przestać je zmieniać.",
+                        "data": {
+                            "device_id": "Urządzenie",
+                            "entity_category": "Kategoria encji"
+                        },
+                        "data_description": {
+                            "device_id": "Urządzenie, do którego należy ta encja",
+                            "entity_category": "Encje konfiguracyjne i diagnostyczne są wyświetlane osobno na stronie urządzenia"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Urządzenia do scalenia",
+                        "description": "Wszystkie encje tych urządzeń są przenoszone do urządzenia, łącznie z encjami dodanymi do nich później",
+                        "data": {
+                            "merge_device_ids": "Urządzenia do scalenia"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Urządzenia, których encje są przenoszone do urządzenia. Same urządzenia są zachowywane, usunięcie urządzenia tutaj przenosi jego encje z powrotem."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Urządzenie",
+                "entity": "Encja",
+                "merge": "Scalanie"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Brak",
+                "config": "Konfiguracja",
+                "diagnostic": "Diagnostyka"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Urządzenie",
+                "service": "Usługa"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Typ",
+                    "description": "Typ połączenia"
+                },
+                "value": {
+                    "name": "Wartość",
+                    "description": "Adres, np. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "Modyfikacja \"{title}\" odwołuje się do brakujących urządzeń lub encji",
+            "description": "Modyfikacja \"{title}\" odwołuje się do następujących urządzeń lub encji, które nie istnieją: {references}\n\nDotknięte zmiany nie są stosowane. Jeśli urządzenie lub encja zostały usunięte celowo, edytuj lub usuń modyfikację. W przeciwnym razie ten problem zostanie rozwiązany automatycznie, gdy tylko wrócą."
+        }
+    }
+}

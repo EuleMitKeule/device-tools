@@ -1,6 +1,7 @@
 {
     "domain": "device_tools",
     "name": "Device Tools",
+    "categories": ["helpers"],
     "codeowners": ["@EuleMitKeule"],
     "config_flow": true,
     "documentation": "https://github.com/eulemitkeule/device-tools",
