@@ -32,9 +32,10 @@ Home Assistant 2026.9 or newer.
 ## Installation
 
 1. Install [HACS](https://hacs.xyz/).
-2. Click the badge at the top of this page or search for *Device Tools* in HACS and download it.
-3. Restart Home Assistant.
-4. Go to **Settings → Devices & services → Add integration** and add *Device Tools*.
+2. Add Device Tools to HACS as a custom repository: click the badge at the top of this page, or open **HACS**, click the menu (⋮) in the top right corner, choose **Custom repositories** and add `https://github.com/EuleMitKeule/device-tools` with the type *Integration*.
+3. Open *Device Tools* in HACS and download it.
+4. Restart Home Assistant.
+5. Go to **Settings → Devices & services → Add integration** and add *Device Tools*.
 
 Every modification is a separate entry of the Device Tools integration. Add another entry to create another modification.
 
