@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Une modification de ce type existe déjà pour cet élément. Modifiez plutôt la modification existante.",
+            "already_in_progress": "Une boîte de dialogue est déjà ouverte pour cet appareil ou cette entité. Terminez-la ou fermez-la d'abord."
+        },
+        "error": {
+            "entry_not_found": "L'appareil ou l'entité sélectionné n'existe pas",
+            "child_device": "L'appareil sélectionné fait partie d'un autre appareil et ne peut pas être modifié, sélectionnez plutôt son appareil parent",
+            "cannot_merge_into_itself": "Un appareil ne peut pas être fusionné avec lui-même",
+            "no_devices_to_merge": "Sélectionnez au moins un appareil à fusionner",
+            "device_already_merged": "L'un des appareils sélectionnés est déjà fusionné avec un autre appareil",
+            "merge_chain": "Des appareils ne peuvent pas être fusionnés avec un appareil lui-même fusionné avec un autre appareil",
+            "invalid_configuration_url": "L'URL de configuration doit commencer par http://, https:// ou homeassistant://",
+            "via_device_is_device": "Un appareil ne peut pas être connecté via lui-même",
+            "bulk_entities_not_found": "Les entités ou motifs suivants ne correspondent à aucune entité : {entities}",
+            "cannot_link_to_itself": "Un appareil ne peut pas être lié à lui-même",
+            "linked_devices_same_config_entry": "Un appareil lié doit provenir d'une autre entrée d'intégration que cet appareil",
+            "invalid_connection": "L'une des connexions n'est pas valide, les adresses MAC et Bluetooth doivent comporter 6 octets hexadécimaux, par ex. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "L'une des connexions appartient déjà à un autre appareil de la même entrée d'intégration"
+        },
+        "step": {
+            "user": {
+                "title": "Ajouter une modification",
+                "description": "Que voulez-vous faire ?",
+                "menu_options": {
+                    "device": "Modifier un appareil et lui attribuer des entités",
+                    "create_device": "Créer un nouvel appareil et lui attribuer des entités",
+                    "entity": "Modifier une entité",
+                    "merge": "Fusionner des appareils"
+                }
+            },
+            "device": {
+                "title": "Modifier un appareil",
+                "description": "Sélectionnez l'appareil à modifier",
+                "data": {
+                    "modification_entry_id": "Appareil"
+                }
+            },
+            "merge": {
+                "title": "Fusionner des appareils",
+                "description": "Sélectionnez l'appareil avec lequel les autres appareils doivent être fusionnés",
+                "data": {
+                    "modification_entry_id": "Appareil"
+                }
+            },
+            "entity": {
+                "title": "Modifier une entité",
+                "description": "Sélectionnez l'entité à modifier",
+                "data": {
+                    "modification_entry_id": "Entité"
+                }
+            },
+            "create_device": {
+                "title": "Créer un appareil",
+                "description": "Saisissez un nom pour le nouvel appareil",
+                "data": {
+                    "modification_entry_name": "Nom"
+                }
+            },
+            "modify_device": {
+                "title": "Modifier {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Attributs de l'appareil",
+                        "description": "Les attributs modifiés sont conservés même lorsque l'intégration qui fournit l'appareil les met à jour. Rétablissez la valeur d'origine d'un champ pour ne plus le modifier.",
+                        "data": {
+                            "manufacturer": "Fabricant",
+                            "model": "Modèle",
+                            "model_id": "ID du modèle",
+                            "sw_version": "Version du logiciel",
+                            "hw_version": "Version du matériel",
+                            "serial_number": "Numéro de série",
+                            "via_device_id": "Connecté via",
+                            "configuration_url": "URL de configuration",
+                            "entry_type": "Type d'entrée"
+                        },
+                        "data_description": {
+                            "manufacturer": "Le fabricant de l'appareil",
+                            "model": "Le nom du modèle de l'appareil",
+                            "model_id": "L'identifiant du modèle de l'appareil",
+                            "sw_version": "La version du logiciel de l'appareil",
+                            "hw_version": "La version du matériel de l'appareil",
+                            "serial_number": "Le numéro de série de l'appareil",
+                            "via_device_id": "L'appareil par lequel cet appareil est connecté, par ex. un hub ou un pont",
+                            "configuration_url": "Une URL pour configurer l'appareil, par ex. https://192.168.1.10",
+                            "entry_type": "Choisissez Service pour les appareils non physiques, par ex. les services en ligne"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entités",
+                        "description": "Déplacer vers cet appareil des entités d'autres appareils ou sans appareil",
+                        "data": {
+                            "assigned_entities": "Entités attribuées",
+                            "bulk_entities": "Coller des entités"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Les entités à afficher sur cet appareil. Les entités qui appartiennent déjà à l'appareil ne sont pas listées. Les entités retirées retournent à leur appareil d'origine.",
+                            "bulk_entities": "ID d'entités à ajouter, séparés par des virgules ou des retours à la ligne. Les caractères génériques comme sensor.inverter_* ajoutent toutes les entités correspondantes. Les entités qui appartiennent déjà à l'appareil sont ignorées."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Appareils liés",
+                        "description": "Afficher d'autres appareils, par ex. le même appareil ajouté par une autre intégration, comme appareils liés sur la page de l'appareil. Les appareils et leurs entités restent séparés.",
+                        "data": {
+                            "linked_device_ids": "Appareils liés"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Les appareils à lier à cet appareil. Ils doivent provenir d'une autre entrée d'intégration que cet appareil, plusieurs appareils de la même intégration peuvent être liés. Retirer un appareil ici le dissocie."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Connexions",
+                        "description": "Ajoutez des connexions comme une adresse MAC à l'appareil. D'autres intégrations reconnaissent l'appareil grâce à elles, par ex. les device trackers des routeurs, et les appareils ayant la même connexion sont affichés comme appareils liés.",
+                        "data": {
+                            "connections": "Connexions"
+                        },
+                        "data_description": {
+                            "connections": "Les connexions ajoutées à l'appareil. Ses connexions existantes sont conservées. Retirer une connexion ici la supprime de l'appareil."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "Modifier {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Attributs de l'entité",
+                        "description": "Les attributs modifiés sont conservés même lorsque l'intégration qui fournit l'entité les met à jour. Rétablissez la valeur d'origine d'un champ pour ne plus le modifier.",
+                        "data": {
+                            "device_id": "Appareil",
+                            "entity_category": "Catégorie de l'entité"
+                        },
+                        "data_description": {
+                            "device_id": "L'appareil auquel appartient cette entité",
+                            "entity_category": "Les entités de configuration et de diagnostic sont affichées séparément sur la page de l'appareil"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Fusionner des appareils avec {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Appareils à fusionner",
+                        "description": "Toutes les entités de ces appareils sont déplacées vers l'appareil, y compris celles qui leur sont ajoutées plus tard",
+                        "data": {
+                            "merge_device_ids": "Appareils à fusionner"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Les appareils dont les entités sont déplacées vers l'appareil. Les appareils eux-mêmes sont conservés, retirer un appareil ici lui rend ses entités."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "L'appareil ou l'entité sélectionné n'existe pas",
+            "child_device": "L'appareil sélectionné fait partie d'un autre appareil et ne peut pas être modifié, sélectionnez plutôt son appareil parent",
+            "cannot_merge_into_itself": "Un appareil ne peut pas être fusionné avec lui-même",
+            "no_devices_to_merge": "Sélectionnez au moins un appareil à fusionner",
+            "device_already_merged": "L'un des appareils sélectionnés est déjà fusionné avec un autre appareil",
+            "merge_chain": "Des appareils ne peuvent pas être fusionnés avec un appareil lui-même fusionné avec un autre appareil",
+            "invalid_configuration_url": "L'URL de configuration doit commencer par http://, https:// ou homeassistant://",
+            "via_device_is_device": "Un appareil ne peut pas être connecté via lui-même",
+            "bulk_entities_not_found": "Les entités ou motifs suivants ne correspondent à aucune entité : {entities}",
+            "cannot_link_to_itself": "Un appareil ne peut pas être lié à lui-même",
+            "linked_devices_same_config_entry": "Un appareil lié doit provenir d'une autre entrée d'intégration que cet appareil",
+            "invalid_connection": "L'une des connexions n'est pas valide, les adresses MAC et Bluetooth doivent comporter 6 octets hexadécimaux, par ex. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "L'une des connexions appartient déjà à un autre appareil de la même entrée d'intégration"
+        },
+        "step": {
+            "init": {
+                "title": "Éditer la modification",
+                "sections": {
+                    "information": {
+                        "name": "Informations",
+                        "description": "Ce que modifie cette modification",
+                        "data": {
+                            "modification_type": "Type de modification",
+                            "modification_entry": "Appareil ou entité modifié"
+                        },
+                        "data_description": {
+                            "modification_type": "Le type de cette modification, il ne peut pas être changé",
+                            "modification_entry": "L'appareil ou l'entité modifié par cette modification, il ne peut pas être changé"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Attributs de l'appareil",
+                        "description": "Les attributs modifiés sont conservés même lorsque l'intégration qui fournit l'appareil les met à jour. Rétablissez la valeur d'origine d'un champ pour ne plus le modifier.",
+                        "data": {
+                            "manufacturer": "Fabricant",
+                            "model": "Modèle",
+                            "model_id": "ID du modèle",
+                            "sw_version": "Version du logiciel",
+                            "hw_version": "Version du matériel",
+                            "serial_number": "Numéro de série",
+                            "via_device_id": "Connecté via",
+                            "configuration_url": "URL de configuration",
+                            "entry_type": "Type d'entrée"
+                        },
+                        "data_description": {
+                            "manufacturer": "Le fabricant de l'appareil",
+                            "model": "Le nom du modèle de l'appareil",
+                            "model_id": "L'identifiant du modèle de l'appareil",
+                            "sw_version": "La version du logiciel de l'appareil",
+                            "hw_version": "La version du matériel de l'appareil",
+                            "serial_number": "Le numéro de série de l'appareil",
+                            "via_device_id": "L'appareil par lequel cet appareil est connecté, par ex. un hub ou un pont",
+                            "configuration_url": "Une URL pour configurer l'appareil, par ex. https://192.168.1.10",
+                            "entry_type": "Choisissez Service pour les appareils non physiques, par ex. les services en ligne"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entités",
+                        "description": "Déplacer vers cet appareil des entités d'autres appareils ou sans appareil",
+                        "data": {
+                            "assigned_entities": "Entités attribuées",
+                            "bulk_entities": "Coller des entités"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Les entités à afficher sur cet appareil. Les entités qui appartiennent déjà à l'appareil ne sont pas listées. Les entités retirées retournent à leur appareil d'origine.",
+                            "bulk_entities": "ID d'entités à ajouter, séparés par des virgules ou des retours à la ligne. Les caractères génériques comme sensor.inverter_* ajoutent toutes les entités correspondantes. Les entités qui appartiennent déjà à l'appareil sont ignorées."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Appareils liés",
+                        "description": "Afficher d'autres appareils, par ex. le même appareil ajouté par une autre intégration, comme appareils liés sur la page de l'appareil. Les appareils et leurs entités restent séparés.",
+                        "data": {
+                            "linked_device_ids": "Appareils liés"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Les appareils à lier à cet appareil. Ils doivent provenir d'une autre entrée d'intégration que cet appareil, plusieurs appareils de la même intégration peuvent être liés. Retirer un appareil ici le dissocie."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Connexions",
+                        "description": "Ajoutez des connexions comme une adresse MAC à l'appareil. D'autres intégrations reconnaissent l'appareil grâce à elles, par ex. les device trackers des routeurs, et les appareils ayant la même connexion sont affichés comme appareils liés.",
+                        "data": {
+                            "connections": "Connexions"
+                        },
+                        "data_description": {
+                            "connections": "Les connexions ajoutées à l'appareil. Ses connexions existantes sont conservées. Retirer une connexion ici la supprime de l'appareil."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Attributs de l'entité",
+                        "description": "Les attributs modifiés sont conservés même lorsque l'intégration qui fournit l'entité les met à jour. Rétablissez la valeur d'origine d'un champ pour ne plus le modifier.",
+                        "data": {
+                            "device_id": "Appareil",
+                            "entity_category": "Catégorie de l'entité"
+                        },
+                        "data_description": {
+                            "device_id": "L'appareil auquel appartient cette entité",
+                            "entity_category": "Les entités de configuration et de diagnostic sont affichées séparément sur la page de l'appareil"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Appareils à fusionner",
+                        "description": "Toutes les entités de ces appareils sont déplacées vers l'appareil, y compris celles qui leur sont ajoutées plus tard",
+                        "data": {
+                            "merge_device_ids": "Appareils à fusionner"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Les appareils dont les entités sont déplacées vers l'appareil. Les appareils eux-mêmes sont conservés, retirer un appareil ici lui rend ses entités."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Appareil",
+                "entity": "Entité",
+                "merge": "Fusion"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Aucune",
+                "config": "Configuration",
+                "diagnostic": "Diagnostic"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Appareil",
+                "service": "Service"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Type",
+                    "description": "Le type de la connexion"
+                },
+                "value": {
+                    "name": "Valeur",
+                    "description": "L'adresse, par ex. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "La modification « {title} » fait référence à des appareils ou entités manquants",
+            "description": "La modification « {title} » fait référence aux appareils ou entités suivants qui n'existent pas : {references}\n\nLes changements concernés ne sont pas appliqués. Si un appareil ou une entité a été supprimé volontairement, modifiez ou supprimez la modification. Sinon, ce problème sera résolu automatiquement dès son retour."
+        }
+    }
+}

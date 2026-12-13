@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Det finns redan en ändring av den här typen för detta. Redigera den befintliga ändringen i stället.",
+            "already_in_progress": "En dialog för den här enheten eller entiteten är redan öppen. Slutför eller stäng den först."
+        },
+        "error": {
+            "entry_not_found": "Den valda enheten eller entiteten finns inte",
+            "child_device": "Den valda enheten är en del av en annan enhet och kan inte ändras, välj den överordnade enheten i stället",
+            "cannot_merge_into_itself": "En enhet kan inte slås samman med sig själv",
+            "no_devices_to_merge": "Välj minst en enhet att slå samman",
+            "device_already_merged": "En av de valda enheterna är redan sammanslagen med en annan enhet",
+            "merge_chain": "Enheter kan inte slås samman med en enhet som själv är sammanslagen med en annan enhet",
+            "invalid_configuration_url": "Konfigurations-URL:en måste börja med http://, https:// eller homeassistant://",
+            "via_device_is_device": "En enhet kan inte vara ansluten via sig själv",
+            "bulk_entities_not_found": "Följande entiteter eller mönster matchade ingen entitet: {entities}",
+            "cannot_link_to_itself": "En enhet kan inte länkas till sig själv",
+            "linked_devices_same_config_entry": "En länkad enhet måste komma från en annan integrationspost än den här enheten",
+            "invalid_connection": "En av anslutningarna är ogiltig, MAC- och Bluetooth-adresser måste bestå av 6 hexadecimala byte, t.ex. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "En av anslutningarna tillhör redan en annan enhet i samma integrationspost"
+        },
+        "step": {
+            "user": {
+                "title": "Lägg till ändring",
+                "description": "Vad vill du göra?",
+                "menu_options": {
+                    "device": "Ändra en enhet och tilldela entiteter till den",
+                    "create_device": "Skapa en ny enhet och tilldela entiteter till den",
+                    "entity": "Ändra en entitet",
+                    "merge": "Slå samman enheter"
+                }
+            },
+            "device": {
+                "title": "Ändra en enhet",
+                "description": "Välj den enhet du vill ändra",
+                "data": {
+                    "modification_entry_id": "Enhet"
+                }
+            },
+            "merge": {
+                "title": "Slå samman enheter",
+                "description": "Välj den enhet som de andra enheterna ska slås samman med",
+                "data": {
+                    "modification_entry_id": "Enhet"
+                }
+            },
+            "entity": {
+                "title": "Ändra en entitet",
+                "description": "Välj den entitet du vill ändra",
+                "data": {
+                    "modification_entry_id": "Entitet"
+                }
+            },
+            "create_device": {
+                "title": "Skapa en enhet",
+                "description": "Ange ett namn för den nya enheten",
+                "data": {
+                    "modification_entry_name": "Namn"
+                }
+            },
+            "modify_device": {
+                "title": "Ändra {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Enhetsattribut",
+                        "description": "Ändrade attribut behålls även när integrationen som tillhandahåller enheten uppdaterar dem. Återställ ett fält till sitt ursprungliga värde för att sluta ändra det.",
+                        "data": {
+                            "manufacturer": "Tillverkare",
+                            "model": "Modell",
+                            "model_id": "Modell-ID",
+                            "sw_version": "Programvaruversion",
+                            "hw_version": "Hårdvaruversion",
+                            "serial_number": "Serienummer",
+                            "via_device_id": "Ansluten via",
+                            "configuration_url": "Konfigurations-URL",
+                            "entry_type": "Posttyp"
+                        },
+                        "data_description": {
+                            "manufacturer": "Enhetens tillverkare",
+                            "model": "Enhetens modellnamn",
+                            "model_id": "Enhetens modellbeteckning",
+                            "sw_version": "Enhetens programvaruversion",
+                            "hw_version": "Enhetens hårdvaruversion",
+                            "serial_number": "Enhetens serienummer",
+                            "via_device_id": "Enheten som den här enheten är ansluten via, t.ex. en hubb eller brygga",
+                            "configuration_url": "En URL för att konfigurera enheten, t.ex. https://192.168.1.10",
+                            "entry_type": "Välj Tjänst för enheter som inte är fysiska, t.ex. onlinetjänster"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entiteter",
+                        "description": "Flytta entiteter från andra enheter eller utan enhet till den här enheten",
+                        "data": {
+                            "assigned_entities": "Tilldelade entiteter",
+                            "bulk_entities": "Klistra in entiteter"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Entiteterna som visas på den här enheten. Entiteter som redan tillhör enheten listas inte. Borttagna entiteter återgår till sin ursprungliga enhet.",
+                            "bulk_entities": "Entitets-ID:n att lägga till, åtskilda med kommatecken eller radbrytningar. Jokertecken som sensor.inverter_* lägger till alla matchande entiteter. Entiteter som redan tillhör enheten hoppas över."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Länkade enheter",
+                        "description": "Visa andra enheter, t.ex. samma enhet tillagd via en annan integration, som länkade enheter på enhetssidan. Enheterna och deras entiteter hålls åtskilda.",
+                        "data": {
+                            "linked_device_ids": "Länkade enheter"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Enheterna som ska länkas till den här enheten. De måste komma från en annan integrationspost än den här enheten, flera enheter från samma integration kan länkas. Att ta bort en enhet här tar bort länken."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Anslutningar",
+                        "description": "Lägg till anslutningar som en MAC-adress till enheten. Andra integrationer känner igen enheten med dem, t.ex. enhetsspårare i routrar, och enheter med samma anslutning visas som länkade enheter.",
+                        "data": {
+                            "connections": "Anslutningar"
+                        },
+                        "data_description": {
+                            "connections": "Anslutningarna som läggs till enheten. Dess befintliga anslutningar behålls. Att ta bort en anslutning här tar bort den från enheten."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "Ändra {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Entitetsattribut",
+                        "description": "Ändrade attribut behålls även när integrationen som tillhandahåller entiteten uppdaterar dem. Återställ ett fält till sitt ursprungliga värde för att sluta ändra det.",
+                        "data": {
+                            "device_id": "Enhet",
+                            "entity_category": "Entitetskategori"
+                        },
+                        "data_description": {
+                            "device_id": "Enheten som den här entiteten tillhör",
+                            "entity_category": "Konfigurations- och diagnostikentiteter visas separat på enhetssidan"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Slå samman enheter med {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Enheter att slå samman",
+                        "description": "Alla entiteter från dessa enheter flyttas till enheten, även entiteter som läggs till dem senare",
+                        "data": {
+                            "merge_device_ids": "Enheter att slå samman"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Enheterna vars entiteter flyttas till enheten. Själva enheterna behålls, att ta bort en enhet här flyttar tillbaka dess entiteter."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "Den valda enheten eller entiteten finns inte",
+            "child_device": "Den valda enheten är en del av en annan enhet och kan inte ändras, välj den överordnade enheten i stället",
+            "cannot_merge_into_itself": "En enhet kan inte slås samman med sig själv",
+            "no_devices_to_merge": "Välj minst en enhet att slå samman",
+            "device_already_merged": "En av de valda enheterna är redan sammanslagen med en annan enhet",
+            "merge_chain": "Enheter kan inte slås samman med en enhet som själv är sammanslagen med en annan enhet",
+            "invalid_configuration_url": "Konfigurations-URL:en måste börja med http://, https:// eller homeassistant://",
+            "via_device_is_device": "En enhet kan inte vara ansluten via sig själv",
+            "bulk_entities_not_found": "Följande entiteter eller mönster matchade ingen entitet: {entities}",
+            "cannot_link_to_itself": "En enhet kan inte länkas till sig själv",
+            "linked_devices_same_config_entry": "En länkad enhet måste komma från en annan integrationspost än den här enheten",
+            "invalid_connection": "En av anslutningarna är ogiltig, MAC- och Bluetooth-adresser måste bestå av 6 hexadecimala byte, t.ex. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "En av anslutningarna tillhör redan en annan enhet i samma integrationspost"
+        },
+        "step": {
+            "init": {
+                "title": "Redigera ändring",
+                "sections": {
+                    "information": {
+                        "name": "Information",
+                        "description": "Vad den här ändringen ändrar",
+                        "data": {
+                            "modification_type": "Ändringstyp",
+                            "modification_entry": "Ändrad enhet eller entitet"
+                        },
+                        "data_description": {
+                            "modification_type": "Typen av den här ändringen, den kan inte ändras",
+                            "modification_entry": "Enheten eller entiteten som den här ändringen ändrar, den kan inte ändras"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Enhetsattribut",
+                        "description": "Ändrade attribut behålls även när integrationen som tillhandahåller enheten uppdaterar dem. Återställ ett fält till sitt ursprungliga värde för att sluta ändra det.",
+                        "data": {
+                            "manufacturer": "Tillverkare",
+                            "model": "Modell",
+                            "model_id": "Modell-ID",
+                            "sw_version": "Programvaruversion",
+                            "hw_version": "Hårdvaruversion",
+                            "serial_number": "Serienummer",
+                            "via_device_id": "Ansluten via",
+                            "configuration_url": "Konfigurations-URL",
+                            "entry_type": "Posttyp"
+                        },
+                        "data_description": {
+                            "manufacturer": "Enhetens tillverkare",
+                            "model": "Enhetens modellnamn",
+                            "model_id": "Enhetens modellbeteckning",
+                            "sw_version": "Enhetens programvaruversion",
+                            "hw_version": "Enhetens hårdvaruversion",
+                            "serial_number": "Enhetens serienummer",
+                            "via_device_id": "Enheten som den här enheten är ansluten via, t.ex. en hubb eller brygga",
+                            "configuration_url": "En URL för att konfigurera enheten, t.ex. https://192.168.1.10",
+                            "entry_type": "Välj Tjänst för enheter som inte är fysiska, t.ex. onlinetjänster"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entiteter",
+                        "description": "Flytta entiteter från andra enheter eller utan enhet till den här enheten",
+                        "data": {
+                            "assigned_entities": "Tilldelade entiteter",
+                            "bulk_entities": "Klistra in entiteter"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Entiteterna som visas på den här enheten. Entiteter som redan tillhör enheten listas inte. Borttagna entiteter återgår till sin ursprungliga enhet.",
+                            "bulk_entities": "Entitets-ID:n att lägga till, åtskilda med kommatecken eller radbrytningar. Jokertecken som sensor.inverter_* lägger till alla matchande entiteter. Entiteter som redan tillhör enheten hoppas över."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Länkade enheter",
+                        "description": "Visa andra enheter, t.ex. samma enhet tillagd via en annan integration, som länkade enheter på enhetssidan. Enheterna och deras entiteter hålls åtskilda.",
+                        "data": {
+                            "linked_device_ids": "Länkade enheter"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "Enheterna som ska länkas till den här enheten. De måste komma från en annan integrationspost än den här enheten, flera enheter från samma integration kan länkas. Att ta bort en enhet här tar bort länken."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Anslutningar",
+                        "description": "Lägg till anslutningar som en MAC-adress till enheten. Andra integrationer känner igen enheten med dem, t.ex. enhetsspårare i routrar, och enheter med samma anslutning visas som länkade enheter.",
+                        "data": {
+                            "connections": "Anslutningar"
+                        },
+                        "data_description": {
+                            "connections": "Anslutningarna som läggs till enheten. Dess befintliga anslutningar behålls. Att ta bort en anslutning här tar bort den från enheten."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Entitetsattribut",
+                        "description": "Ändrade attribut behålls även när integrationen som tillhandahåller entiteten uppdaterar dem. Återställ ett fält till sitt ursprungliga värde för att sluta ändra det.",
+                        "data": {
+                            "device_id": "Enhet",
+                            "entity_category": "Entitetskategori"
+                        },
+                        "data_description": {
+                            "device_id": "Enheten som den här entiteten tillhör",
+                            "entity_category": "Konfigurations- och diagnostikentiteter visas separat på enhetssidan"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Enheter att slå samman",
+                        "description": "Alla entiteter från dessa enheter flyttas till enheten, även entiteter som läggs till dem senare",
+                        "data": {
+                            "merge_device_ids": "Enheter att slå samman"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "Enheterna vars entiteter flyttas till enheten. Själva enheterna behålls, att ta bort en enhet här flyttar tillbaka dess entiteter."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Enhet",
+                "entity": "Entitet",
+                "merge": "Sammanslagning"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Ingen",
+                "config": "Konfiguration",
+                "diagnostic": "Diagnostik"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Enhet",
+                "service": "Tjänst"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Typ",
+                    "description": "Anslutningens typ"
+                },
+                "value": {
+                    "name": "Värde",
+                    "description": "Adressen, t.ex. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "Ändringen \"{title}\" hänvisar till saknade enheter eller entiteter",
+            "description": "Ändringen \"{title}\" hänvisar till följande enheter eller entiteter som inte finns: {references}\n\nDe berörda ändringarna tillämpas inte. Om en enhet eller entitet togs bort avsiktligt, redigera eller ta bort ändringen. Annars löses det här problemet automatiskt när den finns igen."
+        }
+    }
+}

@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Esiste già una modifica di questo tipo per questo elemento. Modifica invece quella esistente.",
+            "already_in_progress": "È già aperta una finestra di dialogo per questo dispositivo o questa entità. Completala o chiudila prima."
+        },
+        "error": {
+            "entry_not_found": "Il dispositivo o l'entità selezionati non esistono",
+            "child_device": "Il dispositivo selezionato fa parte di un altro dispositivo e non può essere modificato, seleziona invece il dispositivo principale",
+            "cannot_merge_into_itself": "Un dispositivo non può essere unito a se stesso",
+            "no_devices_to_merge": "Seleziona almeno un dispositivo da unire",
+            "device_already_merged": "Uno dei dispositivi selezionati è già unito a un altro dispositivo",
+            "merge_chain": "Non è possibile unire dispositivi a un dispositivo che è a sua volta unito a un altro dispositivo",
+            "invalid_configuration_url": "L'URL di configurazione deve iniziare con http://, https:// o homeassistant://",
+            "via_device_is_device": "Un dispositivo non può essere connesso tramite se stesso",
+            "bulk_entities_not_found": "Le seguenti entità o i seguenti modelli non corrispondono a nessuna entità: {entities}",
+            "cannot_link_to_itself": "Un dispositivo non può essere collegato a se stesso",
+            "linked_devices_same_config_entry": "Un dispositivo collegato deve provenire da una voce di integrazione diversa da quella di questo dispositivo",
+            "invalid_connection": "Una delle connessioni non è valida, gli indirizzi MAC e Bluetooth devono essere composti da 6 byte esadecimali, ad es. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Una delle connessioni appartiene già a un altro dispositivo della stessa voce di integrazione"
+        },
+        "step": {
+            "user": {
+                "title": "Aggiungi modifica",
+                "description": "Cosa vuoi fare?",
+                "menu_options": {
+                    "device": "Modificare un dispositivo e assegnargli delle entità",
+                    "create_device": "Creare un nuovo dispositivo e assegnargli delle entità",
+                    "entity": "Modificare un'entità",
+                    "merge": "Unire dispositivi"
+                }
+            },
+            "device": {
+                "title": "Modifica un dispositivo",
+                "description": "Seleziona il dispositivo che vuoi modificare",
+                "data": {
+                    "modification_entry_id": "Dispositivo"
+                }
+            },
+            "merge": {
+                "title": "Unire dispositivi",
+                "description": "Seleziona il dispositivo a cui unire gli altri dispositivi",
+                "data": {
+                    "modification_entry_id": "Dispositivo"
+                }
+            },
+            "entity": {
+                "title": "Modificare un'entità",
+                "description": "Seleziona l'entità che vuoi modificare",
+                "data": {
+                    "modification_entry_id": "Entità"
+                }
+            },
+            "create_device": {
+                "title": "Crea un dispositivo",
+                "description": "Inserisci un nome per il nuovo dispositivo",
+                "data": {
+                    "modification_entry_name": "Nome"
+                }
+            },
+            "modify_device": {
+                "title": "Modifica {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "Attributi del dispositivo",
+                        "description": "Gli attributi modificati vengono mantenuti anche quando l'integrazione che fornisce il dispositivo li aggiorna. Ripristina il valore originale di un campo per smettere di modificarlo.",
+                        "data": {
+                            "manufacturer": "Produttore",
+                            "model": "Modello",
+                            "model_id": "ID modello",
+                            "sw_version": "Versione software",
+                            "hw_version": "Versione hardware",
+                            "serial_number": "Numero di serie",
+                            "via_device_id": "Connesso tramite",
+                            "configuration_url": "URL di configurazione",
+                            "entry_type": "Tipo di voce"
+                        },
+                        "data_description": {
+                            "manufacturer": "Il produttore del dispositivo",
+                            "model": "Il nome del modello del dispositivo",
+                            "model_id": "L'identificativo del modello del dispositivo",
+                            "sw_version": "La versione software del dispositivo",
+                            "hw_version": "La versione hardware del dispositivo",
+                            "serial_number": "Il numero di serie del dispositivo",
+                            "via_device_id": "Il dispositivo tramite cui è connesso questo dispositivo, ad es. un hub o un bridge",
+                            "configuration_url": "Un URL per configurare il dispositivo, ad es. https://192.168.1.10",
+                            "entry_type": "Scegli Servizio per i dispositivi non fisici, ad es. i servizi online"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entità",
+                        "description": "Sposta in questo dispositivo entità di altri dispositivi o senza dispositivo",
+                        "data": {
+                            "assigned_entities": "Entità assegnate",
+                            "bulk_entities": "Incolla entità"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Le entità da mostrare in questo dispositivo. Le entità che appartengono già al dispositivo non sono elencate. Le entità rimosse tornano al loro dispositivo originale.",
+                            "bulk_entities": "ID delle entità da aggiungere, separati da virgole o da a capo. I caratteri jolly come sensor.inverter_* aggiungono tutte le entità corrispondenti. Le entità che appartengono già al dispositivo vengono saltate."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Dispositivi collegati",
+                        "description": "Mostra altri dispositivi, ad es. lo stesso dispositivo aggiunto tramite un'altra integrazione, come dispositivi collegati nella pagina del dispositivo. I dispositivi e le loro entità restano separati.",
+                        "data": {
+                            "linked_device_ids": "Dispositivi collegati"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "I dispositivi da collegare a questo dispositivo. Devono provenire da una voce di integrazione diversa da quella di questo dispositivo, è possibile collegare più dispositivi della stessa integrazione. Rimuovere qui un dispositivo lo scollega."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Connessioni",
+                        "description": "Aggiungi al dispositivo connessioni come un indirizzo MAC. Altre integrazioni riconoscono il dispositivo grazie ad esse, ad es. i device tracker dei router, e i dispositivi con la stessa connessione vengono mostrati come dispositivi collegati.",
+                        "data": {
+                            "connections": "Connessioni"
+                        },
+                        "data_description": {
+                            "connections": "Le connessioni aggiunte al dispositivo. Le sue connessioni esistenti vengono mantenute. Rimuovere qui una connessione la rimuove dal dispositivo."
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "Modifica {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "Attributi dell'entità",
+                        "description": "Gli attributi modificati vengono mantenuti anche quando l'integrazione che fornisce l'entità li aggiorna. Ripristina il valore originale di un campo per smettere di modificarlo.",
+                        "data": {
+                            "device_id": "Dispositivo",
+                            "entity_category": "Categoria dell'entità"
+                        },
+                        "data_description": {
+                            "device_id": "Il dispositivo a cui appartiene questa entità",
+                            "entity_category": "Le entità di configurazione e di diagnostica sono mostrate separatamente nella pagina del dispositivo"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "Unisci dispositivi a {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "Dispositivi da unire",
+                        "description": "Tutte le entità di questi dispositivi vengono spostate nel dispositivo, comprese quelle aggiunte in seguito",
+                        "data": {
+                            "merge_device_ids": "Dispositivi da unire"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "I dispositivi le cui entità vengono spostate nel dispositivo. I dispositivi stessi vengono mantenuti, rimuovere qui un dispositivo gli restituisce le sue entità."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "Il dispositivo o l'entità selezionati non esistono",
+            "child_device": "Il dispositivo selezionato fa parte di un altro dispositivo e non può essere modificato, seleziona invece il dispositivo principale",
+            "cannot_merge_into_itself": "Un dispositivo non può essere unito a se stesso",
+            "no_devices_to_merge": "Seleziona almeno un dispositivo da unire",
+            "device_already_merged": "Uno dei dispositivi selezionati è già unito a un altro dispositivo",
+            "merge_chain": "Non è possibile unire dispositivi a un dispositivo che è a sua volta unito a un altro dispositivo",
+            "invalid_configuration_url": "L'URL di configurazione deve iniziare con http://, https:// o homeassistant://",
+            "via_device_is_device": "Un dispositivo non può essere connesso tramite se stesso",
+            "bulk_entities_not_found": "Le seguenti entità o i seguenti modelli non corrispondono a nessuna entità: {entities}",
+            "cannot_link_to_itself": "Un dispositivo non può essere collegato a se stesso",
+            "linked_devices_same_config_entry": "Un dispositivo collegato deve provenire da una voce di integrazione diversa da quella di questo dispositivo",
+            "invalid_connection": "Una delle connessioni non è valida, gli indirizzi MAC e Bluetooth devono essere composti da 6 byte esadecimali, ad es. aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "Una delle connessioni appartiene già a un altro dispositivo della stessa voce di integrazione"
+        },
+        "step": {
+            "init": {
+                "title": "Gestisci la modifica",
+                "sections": {
+                    "information": {
+                        "name": "Informazioni",
+                        "description": "Cosa cambia questa modifica",
+                        "data": {
+                            "modification_type": "Tipo di modifica",
+                            "modification_entry": "Dispositivo o entità modificati"
+                        },
+                        "data_description": {
+                            "modification_type": "Il tipo di questa modifica, non può essere cambiato",
+                            "modification_entry": "Il dispositivo o l'entità cambiati da questa modifica, non possono essere cambiati"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "Attributi del dispositivo",
+                        "description": "Gli attributi modificati vengono mantenuti anche quando l'integrazione che fornisce il dispositivo li aggiorna. Ripristina il valore originale di un campo per smettere di modificarlo.",
+                        "data": {
+                            "manufacturer": "Produttore",
+                            "model": "Modello",
+                            "model_id": "ID modello",
+                            "sw_version": "Versione software",
+                            "hw_version": "Versione hardware",
+                            "serial_number": "Numero di serie",
+                            "via_device_id": "Connesso tramite",
+                            "configuration_url": "URL di configurazione",
+                            "entry_type": "Tipo di voce"
+                        },
+                        "data_description": {
+                            "manufacturer": "Il produttore del dispositivo",
+                            "model": "Il nome del modello del dispositivo",
+                            "model_id": "L'identificativo del modello del dispositivo",
+                            "sw_version": "La versione software del dispositivo",
+                            "hw_version": "La versione hardware del dispositivo",
+                            "serial_number": "Il numero di serie del dispositivo",
+                            "via_device_id": "Il dispositivo tramite cui è connesso questo dispositivo, ad es. un hub o un bridge",
+                            "configuration_url": "Un URL per configurare il dispositivo, ad es. https://192.168.1.10",
+                            "entry_type": "Scegli Servizio per i dispositivi non fisici, ad es. i servizi online"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "Entità",
+                        "description": "Sposta in questo dispositivo entità di altri dispositivi o senza dispositivo",
+                        "data": {
+                            "assigned_entities": "Entità assegnate",
+                            "bulk_entities": "Incolla entità"
+                        },
+                        "data_description": {
+                            "assigned_entities": "Le entità da mostrare in questo dispositivo. Le entità che appartengono già al dispositivo non sono elencate. Le entità rimosse tornano al loro dispositivo originale.",
+                            "bulk_entities": "ID delle entità da aggiungere, separati da virgole o da a capo. I caratteri jolly come sensor.inverter_* aggiungono tutte le entità corrispondenti. Le entità che appartengono già al dispositivo vengono saltate."
+                        }
+                    },
+                    "device_linking": {
+                        "name": "Dispositivi collegati",
+                        "description": "Mostra altri dispositivi, ad es. lo stesso dispositivo aggiunto tramite un'altra integrazione, come dispositivi collegati nella pagina del dispositivo. I dispositivi e le loro entità restano separati.",
+                        "data": {
+                            "linked_device_ids": "Dispositivi collegati"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "I dispositivi da collegare a questo dispositivo. Devono provenire da una voce di integrazione diversa da quella di questo dispositivo, è possibile collegare più dispositivi della stessa integrazione. Rimuovere qui un dispositivo lo scollega."
+                        }
+                    },
+                    "device_connections": {
+                        "name": "Connessioni",
+                        "description": "Aggiungi al dispositivo connessioni come un indirizzo MAC. Altre integrazioni riconoscono il dispositivo grazie ad esse, ad es. i device tracker dei router, e i dispositivi con la stessa connessione vengono mostrati come dispositivi collegati.",
+                        "data": {
+                            "connections": "Connessioni"
+                        },
+                        "data_description": {
+                            "connections": "Le connessioni aggiunte al dispositivo. Le sue connessioni esistenti vengono mantenute. Rimuovere qui una connessione la rimuove dal dispositivo."
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "Attributi dell'entità",
+                        "description": "Gli attributi modificati vengono mantenuti anche quando l'integrazione che fornisce l'entità li aggiorna. Ripristina il valore originale di un campo per smettere di modificarlo.",
+                        "data": {
+                            "device_id": "Dispositivo",
+                            "entity_category": "Categoria dell'entità"
+                        },
+                        "data_description": {
+                            "device_id": "Il dispositivo a cui appartiene questa entità",
+                            "entity_category": "Le entità di configurazione e di diagnostica sono mostrate separatamente nella pagina del dispositivo"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "Dispositivi da unire",
+                        "description": "Tutte le entità di questi dispositivi vengono spostate nel dispositivo, comprese quelle aggiunte in seguito",
+                        "data": {
+                            "merge_device_ids": "Dispositivi da unire"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "I dispositivi le cui entità vengono spostate nel dispositivo. I dispositivi stessi vengono mantenuti, rimuovere qui un dispositivo gli restituisce le sue entità."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "Dispositivo",
+                "entity": "Entità",
+                "merge": "Unione"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "Nessuna",
+                "config": "Configurazione",
+                "diagnostic": "Diagnostica"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "Dispositivo",
+                "service": "Servizio"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "Tipo",
+                    "description": "Il tipo della connessione"
+                },
+                "value": {
+                    "name": "Valore",
+                    "description": "L'indirizzo, ad es. aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "La modifica \"{title}\" fa riferimento a dispositivi o entità mancanti",
+            "description": "La modifica \"{title}\" fa riferimento ai seguenti dispositivi o entità che non esistono: {references}\n\nLe modifiche interessate non vengono applicate. Se un dispositivo o un'entità è stato rimosso di proposito, modifica o elimina la modifica. Altrimenti questo problema si risolverà automaticamente non appena tornerà disponibile."
+        }
+    }
+}

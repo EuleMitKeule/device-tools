@@ -1,0 +1,314 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "已存在此类型的修改。请改为编辑现有的修改。",
+            "already_in_progress": "此设备或实体已有一个打开的对话框。请先完成或关闭它。"
+        },
+        "error": {
+            "entry_not_found": "所选设备或实体不存在",
+            "child_device": "所选设备是另一个设备的一部分，无法更改，请改为选择其父设备",
+            "cannot_merge_into_itself": "设备不能与自身合并",
+            "no_devices_to_merge": "请至少选择一个要合并的设备",
+            "device_already_merged": "所选设备之一已合并到另一个设备",
+            "merge_chain": "不能将设备合并到本身已合并到另一个设备的设备中",
+            "invalid_configuration_url": "配置 URL 必须以 http://、https:// 或 homeassistant:// 开头",
+            "via_device_is_device": "设备不能通过自身连接",
+            "bulk_entities_not_found": "以下实体或模式未匹配到任何实体：{entities}",
+            "cannot_link_to_itself": "设备不能与自身关联",
+            "linked_devices_same_config_entry": "关联设备必须来自与此设备不同的集成条目",
+            "invalid_connection": "其中一个连接无效，MAC 和蓝牙地址必须由 6 个十六进制字节组成，例如 aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "其中一个连接已属于同一集成条目的另一个设备"
+        },
+        "step": {
+            "user": {
+                "title": "添加修改",
+                "description": "你想做什么？",
+                "menu_options": {
+                    "device": "更改设备并为其分配实体",
+                    "create_device": "创建新设备并为其分配实体",
+                    "entity": "更改实体",
+                    "merge": "合并设备"
+                }
+            },
+            "device": {
+                "title": "更改设备",
+                "description": "选择要更改的设备",
+                "data": {
+                    "modification_entry_id": "设备"
+                }
+            },
+            "merge": {
+                "title": "合并设备",
+                "description": "选择其他设备要合并到的设备",
+                "data": {
+                    "modification_entry_id": "设备"
+                }
+            },
+            "entity": {
+                "title": "更改实体",
+                "description": "选择要更改的实体",
+                "data": {
+                    "modification_entry_id": "实体"
+                }
+            },
+            "create_device": {
+                "title": "创建设备",
+                "description": "输入新设备的名称",
+                "data": {
+                    "modification_entry_name": "名称"
+                }
+            },
+            "modify_device": {
+                "title": "更改 {name}",
+                "sections": {
+                    "device_attributes": {
+                        "name": "设备属性",
+                        "description": "即使提供该设备的集成更新了已更改的属性，它们也会保留。将字段恢复为原始值即可停止更改它。",
+                        "data": {
+                            "manufacturer": "制造商",
+                            "model": "型号",
+                            "model_id": "型号 ID",
+                            "sw_version": "软件版本",
+                            "hw_version": "硬件版本",
+                            "serial_number": "序列号",
+                            "via_device_id": "连接方式",
+                            "configuration_url": "配置 URL",
+                            "entry_type": "条目类型"
+                        },
+                        "data_description": {
+                            "manufacturer": "设备的制造商",
+                            "model": "设备的型号名称",
+                            "model_id": "设备的型号标识符",
+                            "sw_version": "设备的软件版本",
+                            "hw_version": "设备的硬件版本",
+                            "serial_number": "设备的序列号",
+                            "via_device_id": "此设备通过其连接的设备，例如集线器或网桥",
+                            "configuration_url": "用于配置设备的 URL，例如 https://192.168.1.10",
+                            "entry_type": "对于非物理设备（例如在线服务）请选择“服务”"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "实体",
+                        "description": "将其他设备的实体或无设备的实体移动到此设备",
+                        "data": {
+                            "assigned_entities": "已分配的实体",
+                            "bulk_entities": "粘贴实体"
+                        },
+                        "data_description": {
+                            "assigned_entities": "要在此设备上显示的实体。已属于该设备的实体不会列出。移除的实体会返回其原始设备。",
+                            "bulk_entities": "要添加的实体 ID，以逗号或换行分隔。通配符（例如 sensor.inverter_*）会添加所有匹配的实体。已属于该设备的实体会被跳过。"
+                        }
+                    },
+                    "device_linking": {
+                        "name": "关联设备",
+                        "description": "在设备页面上将其他设备（例如通过另一个集成添加的同一设备）显示为关联设备。这些设备及其实体保持独立。",
+                        "data": {
+                            "linked_device_ids": "关联设备"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "要与此设备关联的设备。它们必须来自与此设备不同的集成条目，可以关联同一集成的多个设备。在此处移除设备即可取消关联。"
+                        }
+                    },
+                    "device_connections": {
+                        "name": "连接",
+                        "description": "为设备添加连接，例如 MAC 地址。其他集成会据此识别该设备（例如路由器的设备追踪器），具有相同连接的设备会显示为关联设备。",
+                        "data": {
+                            "connections": "连接"
+                        },
+                        "data_description": {
+                            "connections": "添加到设备的连接。设备现有的连接会保留。在此处移除连接会将其从设备中移除。"
+                        }
+                    }
+                }
+            },
+            "modify_entity": {
+                "title": "更改 {name}",
+                "sections": {
+                    "entity_attributes": {
+                        "name": "实体属性",
+                        "description": "即使提供该实体的集成更新了已更改的属性，它们也会保留。将字段恢复为原始值即可停止更改它。",
+                        "data": {
+                            "device_id": "设备",
+                            "entity_category": "实体类别"
+                        },
+                        "data_description": {
+                            "device_id": "此实体所属的设备",
+                            "entity_category": "配置和诊断实体会在设备页面上单独显示"
+                        }
+                    }
+                }
+            },
+            "merge_devices": {
+                "title": "将设备合并到 {name}",
+                "sections": {
+                    "merge_options": {
+                        "name": "要合并的设备",
+                        "description": "这些设备的所有实体都会移动到该设备，包括之后添加到它们的实体",
+                        "data": {
+                            "merge_device_ids": "要合并的设备"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "其实体会被移动到该设备的设备。这些设备本身会保留，在此处移除设备会将其实体移回。"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "entry_not_found": "所选设备或实体不存在",
+            "child_device": "所选设备是另一个设备的一部分，无法更改，请改为选择其父设备",
+            "cannot_merge_into_itself": "设备不能与自身合并",
+            "no_devices_to_merge": "请至少选择一个要合并的设备",
+            "device_already_merged": "所选设备之一已合并到另一个设备",
+            "merge_chain": "不能将设备合并到本身已合并到另一个设备的设备中",
+            "invalid_configuration_url": "配置 URL 必须以 http://、https:// 或 homeassistant:// 开头",
+            "via_device_is_device": "设备不能通过自身连接",
+            "bulk_entities_not_found": "以下实体或模式未匹配到任何实体：{entities}",
+            "cannot_link_to_itself": "设备不能与自身关联",
+            "linked_devices_same_config_entry": "关联设备必须来自与此设备不同的集成条目",
+            "invalid_connection": "其中一个连接无效，MAC 和蓝牙地址必须由 6 个十六进制字节组成，例如 aa:bb:cc:dd:ee:ff",
+            "connection_in_use": "其中一个连接已属于同一集成条目的另一个设备"
+        },
+        "step": {
+            "init": {
+                "title": "编辑修改",
+                "sections": {
+                    "information": {
+                        "name": "信息",
+                        "description": "此修改更改的内容",
+                        "data": {
+                            "modification_type": "修改类型",
+                            "modification_entry": "被修改的设备或实体"
+                        },
+                        "data_description": {
+                            "modification_type": "此修改的类型，无法更改",
+                            "modification_entry": "此修改更改的设备或实体，无法更改"
+                        }
+                    },
+                    "device_attributes": {
+                        "name": "设备属性",
+                        "description": "即使提供该设备的集成更新了已更改的属性，它们也会保留。将字段恢复为原始值即可停止更改它。",
+                        "data": {
+                            "manufacturer": "制造商",
+                            "model": "型号",
+                            "model_id": "型号 ID",
+                            "sw_version": "软件版本",
+                            "hw_version": "硬件版本",
+                            "serial_number": "序列号",
+                            "via_device_id": "连接方式",
+                            "configuration_url": "配置 URL",
+                            "entry_type": "条目类型"
+                        },
+                        "data_description": {
+                            "manufacturer": "设备的制造商",
+                            "model": "设备的型号名称",
+                            "model_id": "设备的型号标识符",
+                            "sw_version": "设备的软件版本",
+                            "hw_version": "设备的硬件版本",
+                            "serial_number": "设备的序列号",
+                            "via_device_id": "此设备通过其连接的设备，例如集线器或网桥",
+                            "configuration_url": "用于配置设备的 URL，例如 https://192.168.1.10",
+                            "entry_type": "对于非物理设备（例如在线服务）请选择“服务”"
+                        }
+                    },
+                    "entity_assignment": {
+                        "name": "实体",
+                        "description": "将其他设备的实体或无设备的实体移动到此设备",
+                        "data": {
+                            "assigned_entities": "已分配的实体",
+                            "bulk_entities": "粘贴实体"
+                        },
+                        "data_description": {
+                            "assigned_entities": "要在此设备上显示的实体。已属于该设备的实体不会列出。移除的实体会返回其原始设备。",
+                            "bulk_entities": "要添加的实体 ID，以逗号或换行分隔。通配符（例如 sensor.inverter_*）会添加所有匹配的实体。已属于该设备的实体会被跳过。"
+                        }
+                    },
+                    "device_linking": {
+                        "name": "关联设备",
+                        "description": "在设备页面上将其他设备（例如通过另一个集成添加的同一设备）显示为关联设备。这些设备及其实体保持独立。",
+                        "data": {
+                            "linked_device_ids": "关联设备"
+                        },
+                        "data_description": {
+                            "linked_device_ids": "要与此设备关联的设备。它们必须来自与此设备不同的集成条目，可以关联同一集成的多个设备。在此处移除设备即可取消关联。"
+                        }
+                    },
+                    "device_connections": {
+                        "name": "连接",
+                        "description": "为设备添加连接，例如 MAC 地址。其他集成会据此识别该设备（例如路由器的设备追踪器），具有相同连接的设备会显示为关联设备。",
+                        "data": {
+                            "connections": "连接"
+                        },
+                        "data_description": {
+                            "connections": "添加到设备的连接。设备现有的连接会保留。在此处移除连接会将其从设备中移除。"
+                        }
+                    },
+                    "entity_attributes": {
+                        "name": "实体属性",
+                        "description": "即使提供该实体的集成更新了已更改的属性，它们也会保留。将字段恢复为原始值即可停止更改它。",
+                        "data": {
+                            "device_id": "设备",
+                            "entity_category": "实体类别"
+                        },
+                        "data_description": {
+                            "device_id": "此实体所属的设备",
+                            "entity_category": "配置和诊断实体会在设备页面上单独显示"
+                        }
+                    },
+                    "merge_options": {
+                        "name": "要合并的设备",
+                        "description": "这些设备的所有实体都会移动到该设备，包括之后添加到它们的实体",
+                        "data": {
+                            "merge_device_ids": "要合并的设备"
+                        },
+                        "data_description": {
+                            "merge_device_ids": "其实体会被移动到该设备的设备。这些设备本身会保留，在此处移除设备会将其实体移回。"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "selector": {
+        "modification_type": {
+            "options": {
+                "device": "设备",
+                "entity": "实体",
+                "merge": "合并"
+            }
+        },
+        "entity_category": {
+            "options": {
+                "default": "无",
+                "config": "配置",
+                "diagnostic": "诊断"
+            }
+        },
+        "entry_type": {
+            "options": {
+                "none": "设备",
+                "service": "服务"
+            }
+        },
+        "connection": {
+            "fields": {
+                "type": {
+                    "name": "类型",
+                    "description": "连接的类型"
+                },
+                "value": {
+                    "name": "值",
+                    "description": "地址，例如 aa:bb:cc:dd:ee:ff"
+                }
+            }
+        }
+    },
+    "issues": {
+        "missing_references": {
+            "title": "修改“{title}”引用了缺失的设备或实体",
+            "description": "修改“{title}”引用了以下不存在的设备或实体：{references}\n\n受影响的更改不会被应用。如果设备或实体是有意移除的，请编辑或删除该修改。否则，一旦它恢复，此问题会自动解决。"
+        }
+    }
+}
