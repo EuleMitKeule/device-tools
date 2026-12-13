@@ -546,6 +546,34 @@ async def test_stale_link_identifiers_are_removed_on_start(
     assert _identifiers(hass, other.id) == {(SOURCE_DOMAIN, "b")}
 
 
+async def test_identifiers_with_more_than_two_values_are_kept(
+    hass: HomeAssistant, source_entry: MockConfigEntry
+) -> None:
+    """Identifiers that are not pairs, like the one of the HomeKit bridge, are kept."""
+    device = create_device(hass, source_entry, "a")
+    other = create_device(hass, _source(hass, OTHER_DOMAIN, "Other"), "b")
+    bridge = create_device(hass, _source(hass, "homekit", "Bridge"), "bridge")
+    bridge_identifier = (
+        "homekit",
+        "8090a4fa2d91dfdea93887c57130fb47",
+        "homekit.bridge",
+    )
+    dr.async_get(hass).async_update_device(
+        bridge.id,
+        new_identifiers={bridge_identifier},  # type: ignore[arg-type]
+    )
+    config_entry = modification_entry(
+        ModificationType.DEVICE, device.id, {CONF_LINKED_DEVICE_IDS: [other.id]}
+    )
+
+    await setup_entry(hass, config_entry)
+
+    assert config_entry.state is config_entries.ConfigEntryState.LOADED
+    link = _link(config_entry, other.id)
+    assert _identifiers(hass, device.id) == {(SOURCE_DOMAIN, "a"), link}
+    assert _identifiers(hass, bridge.id) == {bridge_identifier}
+
+
 async def test_removing_modification_that_is_not_loaded(
     hass: HomeAssistant, source_entry: MockConfigEntry
 ) -> None:

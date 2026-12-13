@@ -243,8 +243,14 @@ def get_device_data(hass: HomeAssistant, device_id: str) -> dict[str, Any] | Non
     }
 
 
-def is_link_identifier(identifier: tuple[str, str] | list[str]) -> bool:
-    """Return whether an identifier was added by Device Tools to link devices."""
+def is_link_identifier(identifier: tuple[str, ...] | list[str]) -> bool:
+    """Return whether an identifier was added by Device Tools to link devices.
+
+    Identifiers of other integrations are not always pairs, e.g. HomeKit adds a
+    third value to the identifier of its bridge, so only pairs are unpacked.
+    """
+    if len(identifier) != 2:
+        return False
     domain, value = identifier
     return domain == DOMAIN and value.startswith(LINK_IDENTIFIER_PREFIX)
 
