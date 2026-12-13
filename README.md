@@ -59,6 +59,8 @@ Fields are prefilled with the current values. Only fields you change are modifie
 
 Below the attributes you can assign entities of other devices, or entities without a device, to this device. Removing an entity from the list moves it back to its original device.
 
+To assign many entities at once, paste their entity ids into **Paste entities**, separated by commas or new lines. Wildcards add all matching entities, e.g. `sensor.inverter_*`. Entities that already belong to the device are skipped, and the pasted entities are added to the assigned entities when you submit.
+
 Under *Linked devices* you can link other devices to this device, e.g. a device that two integrations provide separately, or all lights of a light group. The device and each linked device are shown on each other's device page, while the devices and their entities stay separate. Device Tools links them by adding a shared identifier to both devices, so a linked device has to be provided by a different integration entry than this device. Removing a device from the list unlinks it.
 
 Under *Connections* you can add connections to the device, e.g. a MAC or Bluetooth address. Integrations recognize devices by their connections. For example, device trackers of routers only create a device for a tracked MAC address if a device with that address already exists. Devices sharing a connection are shown as linked devices. The existing connections of the device are kept, and removing a connection from the list removes it from the device again. When creating a device with a MAC address, Home Assistant enables device trackers waiting for it automatically. When adding the MAC address to an existing device, enable a device tracker which was disabled because its device was unknown once yourself.

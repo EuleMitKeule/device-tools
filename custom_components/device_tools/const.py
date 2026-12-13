@@ -37,6 +37,7 @@ CONF_DEVICE_ID = "device_id"
 CONF_ENTITY_CATEGORY = "entity_category"
 
 CONF_ASSIGNED_ENTITIES = "assigned_entities"
+CONF_BULK_ENTITIES = "bulk_entities"
 CONF_LINKED_DEVICE_IDS = "linked_device_ids"
 
 # Prefix of the identifiers Device Tools adds to linked devices. Home Assistant shows
