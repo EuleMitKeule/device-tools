@@ -2,6 +2,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only show the next version and release notes, publish nothing
+        type: boolean
+        default: false
 
 jobs:
   semantic-release:
@@ -20,7 +25,11 @@ jobs:
 
       - name: Semantic Release
         id: semantic
-        uses: cycjimmy/semantic-release-action@v4
+        uses: cycjimmy/semantic-release-action@v8
+        with:
+          # semantic-release 26 needs Node.js 26, the action runs on Node.js 24.
+          semantic_version: 25
+          dry_run: ${{ inputs.dry_run }}
         env:
           GITHUB_TOKEN: ${{ secrets.PAT }}
 
