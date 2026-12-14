@@ -48,7 +48,7 @@ jobs:
           zip -r ../../device_tools.zip . -x '__pycache__/*' '*.pyc'
 
       - name: Upload zip to release
-        if: steps.semantic.outputs.new_release_published == 'true'
+        if: steps.semantic.outputs.new_release_published == 'true' && !inputs.dry_run
         run: |
           gh release upload ${{ steps.semantic.outputs.new_release_version }} device_tools.zip
         env:
