@@ -1,0 +1,314 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Dagoeneko badago mota honetako aldaketa bat horretarako. Editatu lehendik dagoen aldaketa horren ordez.",
+      "already_in_progress": "Gailu edo entitate honetarako elkarrizketa-koadro bat irekita dago dagoeneko. Amaitu edo itxi lehenik."
+    },
+    "error": {
+      "entry_not_found": "Hautatutako gailua edo entitatea ez da existitzen",
+      "child_device": "Hautatutako gailua beste gailu baten parte da eta ezin da aldatu, hautatu haren gailu nagusia horren ordez",
+      "cannot_merge_into_itself": "Gailu bat ezin da bere buruarekin bateratu",
+      "no_devices_to_merge": "Hautatu bateratu beharreko gailu bat gutxienez",
+      "device_already_merged": "Hautatutako gailuetako bat beste gailu batekin bateratuta dago dagoeneko",
+      "merge_chain": "Ezin dira gailuak beste gailu batekin bateratuta dagoen gailu batekin bateratu",
+      "invalid_configuration_url": "Konfigurazio-URLa http://, https:// edo homeassistant:// aurrizkiarekin hasi behar da",
+      "via_device_is_device": "Gailu bat ezin da bere buruaren bidez konektatu",
+      "bulk_entities_not_found": "Honako entitate edo eredu hauek ez datoz bat inongo entitaterekin: {entities}",
+      "cannot_link_to_itself": "Gailu bat ezin da bere buruarekin lotu",
+      "linked_devices_same_config_entry": "Lotutako gailu batek gailu honena ez den beste integrazio-sarrera batetik etorri behar du",
+      "invalid_connection": "Konexioetako bat ez da baliozkoa, MAC eta Bluetooth helbideek 6 byte hamaseitar izan behar dituzte, adib. aa:bb:cc:dd:ee:ff",
+      "connection_in_use": "Konexioetako bat integrazio-sarrera bereko beste gailu batena da dagoeneko"
+    },
+    "step": {
+      "user": {
+        "title": "Gehitu aldaketa",
+        "description": "Zer egin nahi duzu?",
+        "menu_options": {
+          "device": "Aldatu gailu bat eta esleitu entitateak",
+          "create_device": "Sortu gailu berri bat eta esleitu entitateak",
+          "entity": "Aldatu entitate bat",
+          "merge": "Bateratu gailuak"
+        }
+      },
+      "device": {
+        "title": "Aldatu gailu bat",
+        "description": "Hautatu aldatu nahi duzun gailua",
+        "data": {
+          "modification_entry_id": "Gailua"
+        }
+      },
+      "merge": {
+        "title": "Bateratu gailuak",
+        "description": "Hautatu beste gailuak zein gailurekin bateratu behar diren",
+        "data": {
+          "modification_entry_id": "Gailua"
+        }
+      },
+      "entity": {
+        "title": "Aldatu entitate bat",
+        "description": "Hautatu aldatu nahi duzun entitatea",
+        "data": {
+          "modification_entry_id": "Entitatea"
+        }
+      },
+      "create_device": {
+        "title": "Sortu gailu bat",
+        "description": "Idatzi gailu berriaren izena",
+        "data": {
+          "modification_entry_name": "Izena"
+        }
+      },
+      "modify_device": {
+        "title": "Aldatu {name}",
+        "sections": {
+          "device_attributes": {
+            "name": "Gailuaren atributuak",
+            "description": "Aldatutako atributuak mantendu egiten dira gailua ematen duen integrazioak eguneratzen dituenean ere. Berrezarri eremu bat jatorrizko baliora hura aldatzeari uzteko.",
+            "data": {
+              "manufacturer": "Fabrikatzailea",
+              "model": "Modeloa",
+              "model_id": "Modeloaren IDa",
+              "sw_version": "Software-bertsioa",
+              "hw_version": "Hardware-bertsioa",
+              "serial_number": "Serie-zenbakia",
+              "via_device_id": "Honen bidez konektatuta",
+              "configuration_url": "Konfigurazio-URLa",
+              "entry_type": "Sarrera mota"
+            },
+            "data_description": {
+              "manufacturer": "Gailuaren fabrikatzailea",
+              "model": "Gailuaren modeloaren izena",
+              "model_id": "Gailuaren modeloaren identifikatzailea",
+              "sw_version": "Gailuaren software-bertsioa",
+              "hw_version": "Gailuaren hardware-bertsioa",
+              "serial_number": "Gailuaren serie-zenbakia",
+              "via_device_id": "Gailu hau zein gailuren bidez konektatuta dagoen, adib. hub edo zubi bat",
+              "configuration_url": "Gailua konfiguratzeko URL bat, adib. https://192.168.1.10",
+              "entry_type": "Aukeratu Zerbitzua fisikoak ez diren gailuetarako, adib. lineako zerbitzuak"
+            }
+          },
+          "entity_assignment": {
+            "name": "Entitateak",
+            "description": "Eraman gailu honetara beste gailu batzuetako edo gailurik gabeko entitateak",
+            "data": {
+              "assigned_entities": "Esleitutako entitateak",
+              "bulk_entities": "Itsatsi entitateak"
+            },
+            "data_description": {
+              "assigned_entities": "Gailu honetan erakutsi beharreko entitateak. Gailuarenak diren entitateak ez dira zerrendatzen. Kendutako entitateak jatorrizko gailura itzultzen dira.",
+              "bulk_entities": "Gehitu beharreko entitate-IDak, komaz edo lerro-jauziz bereizita. sensor.inverter_* bezalako komodinek bat datozen entitate guztiak gehitzen dituzte. Gailuarenak diren entitateak saltatu egiten dira."
+            }
+          },
+          "device_linking": {
+            "name": "Lotutako gailuak",
+            "description": "Erakutsi beste gailu batzuk, adib. beste integrazio baten bidez gehitutako gailu bera, lotutako gailu gisa gailuaren orrian. Gailuak eta haien entitateak bereizita mantentzen dira.",
+            "data": {
+              "linked_device_ids": "Lotutako gailuak"
+            },
+            "data_description": {
+              "linked_device_ids": "Gailu honekin lotu beharreko gailuak. Beste integrazio-sarrera batekoak izan behar dute, eta integrazio bereko hainbat gailu lot daitezke. Hemen gailu bat kenduz gero, gailuen arteko lotura kentzen da."
+            }
+          },
+          "device_connections": {
+            "name": "Konexioak",
+            "description": "Gehitu konexioak gailuari, adibidez MAC helbide bat. Beste integrazio batzuek konexio horien bidez ezagutzen dute gailua, adib. bideratzaileen gailuen jarraipen-entitateek, eta konexio bera duten gailuak lotutako gailu gisa erakusten dira.",
+            "data": {
+              "connections": "Konexioak"
+            },
+            "data_description": {
+              "connections": "Gailuari gehitutako konexioak. Lehendik dituen konexioak mantendu egiten dira. Konexio bat hemen kentzeak gailutik kentzen du."
+            }
+          }
+        }
+      },
+      "modify_entity": {
+        "title": "Aldatu {name}",
+        "sections": {
+          "entity_attributes": {
+            "name": "Entitatearen atributuak",
+            "description": "Aldatutako atributuak mantendu egiten dira entitatea ematen duen integrazioak eguneratzen dituenean ere. Berrezarri eremu bat jatorrizko baliora hura aldatzeari uzteko.",
+            "data": {
+              "device_id": "Gailua",
+              "entity_category": "Entitatearen kategoria"
+            },
+            "data_description": {
+              "device_id": "Entitate hau zein gailurena den",
+              "entity_category": "Konfigurazio- eta diagnostiko-entitateak bereiz erakusten dira gailuaren orrian"
+            }
+          }
+        }
+      },
+      "merge_devices": {
+        "title": "Bateratu gailuak honekin: {name}",
+        "sections": {
+          "merge_options": {
+            "name": "Bateratu beharreko gailuak",
+            "description": "Gailu hauetako entitate guztiak gailura eramaten dira, geroago gehitzen zaizkienak barne",
+            "data": {
+              "merge_device_ids": "Bateratu beharreko gailuak"
+            },
+            "data_description": {
+              "merge_device_ids": "Entitateak gailu honetara eramango zaizkien gailuak. Gailuak berak mantendu egiten dira; hemen gailu bat kenduz gero, haren entitateak jatorrizko gailura itzultzen dira."
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "entry_not_found": "Hautatutako gailua edo entitatea ez da existitzen",
+      "child_device": "Hautatutako gailua beste gailu baten parte da eta ezin da aldatu, hautatu haren gailu nagusia horren ordez",
+      "cannot_merge_into_itself": "Gailu bat ezin da bere buruarekin bateratu",
+      "no_devices_to_merge": "Hautatu bateratu beharreko gailu bat gutxienez",
+      "device_already_merged": "Hautatutako gailuetako bat beste gailu batekin bateratuta dago dagoeneko",
+      "merge_chain": "Ezin dira gailuak beste gailu batekin bateratuta dagoen gailu batekin bateratu",
+      "invalid_configuration_url": "Konfigurazio-URLa http://, https:// edo homeassistant:// aurrizkiarekin hasi behar da",
+      "via_device_is_device": "Gailu bat ezin da bere buruaren bidez konektatu",
+      "bulk_entities_not_found": "Honako entitate edo eredu hauek ez datoz bat inongo entitaterekin: {entities}",
+      "cannot_link_to_itself": "Gailu bat ezin da bere buruarekin lotu",
+      "linked_devices_same_config_entry": "Lotutako gailu batek gailu honena ez den beste integrazio-sarrera batetik etorri behar du",
+      "invalid_connection": "Konexioetako bat ez da baliozkoa, MAC eta Bluetooth helbideek 6 byte hamaseitar izan behar dituzte, adib. aa:bb:cc:dd:ee:ff",
+      "connection_in_use": "Konexioetako bat integrazio-sarrera bereko beste gailu batena da dagoeneko"
+    },
+    "step": {
+      "init": {
+        "title": "Editatu aldaketa",
+        "sections": {
+          "information": {
+            "name": "Informazioa",
+            "description": "Aldaketa honek zer aldatzen duen",
+            "data": {
+              "modification_type": "Aldaketa mota",
+              "modification_entry": "Aldatutako gailua edo entitatea"
+            },
+            "data_description": {
+              "modification_type": "Aldaketa honen mota, ezin da aldatu",
+              "modification_entry": "Aldaketa honek aldatzen duen gailua edo entitatea, ezin da aldatu"
+            }
+          },
+          "device_attributes": {
+            "name": "Gailuaren atributuak",
+            "description": "Aldatutako atributuak mantendu egiten dira gailua ematen duen integrazioak eguneratzen dituenean ere. Berrezarri eremu bat jatorrizko baliora hura aldatzeari uzteko.",
+            "data": {
+              "manufacturer": "Fabrikatzailea",
+              "model": "Modeloa",
+              "model_id": "Modeloaren IDa",
+              "sw_version": "Software-bertsioa",
+              "hw_version": "Hardware-bertsioa",
+              "serial_number": "Serie-zenbakia",
+              "via_device_id": "Honen bidez konektatuta",
+              "configuration_url": "Konfigurazio-URLa",
+              "entry_type": "Sarrera mota"
+            },
+            "data_description": {
+              "manufacturer": "Gailuaren fabrikatzailea",
+              "model": "Gailuaren modeloaren izena",
+              "model_id": "Gailuaren modeloaren identifikatzailea",
+              "sw_version": "Gailuaren software-bertsioa",
+              "hw_version": "Gailuaren hardware-bertsioa",
+              "serial_number": "Gailuaren serie-zenbakia",
+              "via_device_id": "Gailu hau zein gailuren bidez konektatuta dagoen, adib. hub edo zubi bat",
+              "configuration_url": "Gailua konfiguratzeko URL bat, adib. https://192.168.1.10",
+              "entry_type": "Aukeratu Zerbitzua fisikoak ez diren gailuetarako, adib. lineako zerbitzuak"
+            }
+          },
+          "entity_assignment": {
+            "name": "Entitateak",
+            "description": "Eraman gailu honetara beste gailu batzuetako edo gailurik gabeko entitateak",
+            "data": {
+              "assigned_entities": "Esleitutako entitateak",
+              "bulk_entities": "Itsatsi entitateak"
+            },
+            "data_description": {
+              "assigned_entities": "Gailu honetan erakutsi beharreko entitateak. Gailuarenak diren entitateak ez dira zerrendatzen. Kendutako entitateak jatorrizko gailura itzultzen dira.",
+              "bulk_entities": "Gehitu beharreko entitate-IDak, komaz edo lerro-jauziz bereizita. sensor.inverter_* bezalako komodinek bat datozen entitate guztiak gehitzen dituzte. Gailuarenak diren entitateak saltatu egiten dira."
+            }
+          },
+          "device_linking": {
+            "name": "Lotutako gailuak",
+            "description": "Erakutsi beste gailu batzuk, adib. beste integrazio baten bidez gehitutako gailu bera, lotutako gailu gisa gailuaren orrian. Gailuak eta haien entitateak bereizita mantentzen dira.",
+            "data": {
+              "linked_device_ids": "Lotutako gailuak"
+            },
+            "data_description": {
+              "linked_device_ids": "Gailu honekin lotu beharreko gailuak. Beste integrazio-sarrera batekoak izan behar dute, eta integrazio bereko hainbat gailu lot daitezke. Hemen gailu bat kenduz gero, gailuen arteko lotura kentzen da."
+            }
+          },
+          "device_connections": {
+            "name": "Konexioak",
+            "description": "Gehitu konexioak gailuari, adibidez MAC helbide bat. Beste integrazio batzuek konexio horien bidez ezagutzen dute gailua, adib. bideratzaileen gailuen jarraipen-entitateek, eta konexio bera duten gailuak lotutako gailu gisa erakusten dira.",
+            "data": {
+              "connections": "Konexioak"
+            },
+            "data_description": {
+              "connections": "Gailuari gehitutako konexioak. Lehendik dituen konexioak mantendu egiten dira. Konexio bat hemen kentzeak gailutik kentzen du."
+            }
+          },
+          "entity_attributes": {
+            "name": "Entitatearen atributuak",
+            "description": "Aldatutako atributuak mantendu egiten dira entitatea ematen duen integrazioak eguneratzen dituenean ere. Berrezarri eremu bat jatorrizko baliora hura aldatzeari uzteko.",
+            "data": {
+              "device_id": "Gailua",
+              "entity_category": "Entitatearen kategoria"
+            },
+            "data_description": {
+              "device_id": "Entitate hau zein gailurena den",
+              "entity_category": "Konfigurazio- eta diagnostiko-entitateak bereiz erakusten dira gailuaren orrian"
+            }
+          },
+          "merge_options": {
+            "name": "Bateratu beharreko gailuak",
+            "description": "Gailu hauetako entitate guztiak gailura eramaten dira, geroago gehitzen zaizkienak barne",
+            "data": {
+              "merge_device_ids": "Bateratu beharreko gailuak"
+            },
+            "data_description": {
+              "merge_device_ids": "Entitateak gailu honetara eramango zaizkien gailuak. Gailuak berak mantendu egiten dira; hemen gailu bat kenduz gero, haren entitateak jatorrizko gailura itzultzen dira."
+            }
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "modification_type": {
+      "options": {
+        "device": "Gailua",
+        "entity": "Entitatea",
+        "merge": "Bateratzea"
+      }
+    },
+    "entity_category": {
+      "options": {
+        "default": "Bat ere ez",
+        "config": "Konfigurazioa",
+        "diagnostic": "Diagnostikoa"
+      }
+    },
+    "entry_type": {
+      "options": {
+        "none": "Gailua",
+        "service": "Zerbitzua"
+      }
+    },
+    "connection": {
+      "fields": {
+        "type": {
+          "name": "Mota",
+          "description": "Konexioaren mota"
+        },
+        "value": {
+          "name": "Balioa",
+          "description": "Helbidea, adib. aa:bb:cc:dd:ee:ff"
+        }
+      }
+    }
+  },
+  "issues": {
+    "missing_references": {
+      "title": "\"{title}\" aldaketak falta diren gailu edo entitateei egiten die erreferentzia",
+      "description": "\"{title}\" aldaketak existitzen ez diren gailu edo entitate hauei egiten die erreferentzia: {references}\n\nEragindako aldaketak ez dira aplikatzen. Gailu edo entitate bat nahita kendu bada, editatu edo ezabatu aldaketa. Bestela, arazo hau automatikoki konponduko da berriro erabilgarri dagoenean."
+    }
+  }
+}
