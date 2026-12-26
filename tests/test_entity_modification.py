@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from homeassistant.helpers.entity import EntityCategory
@@ -227,3 +228,35 @@ async def test_update_before_load_is_ignored(
     await setup_entry(hass, config_entry)
     await update_options(hass, config_entry, {})
     assert er.async_get(hass).async_get(entity.entity_id).device_id is None
+
+
+async def test_entity_registry_ids_are_resolved(
+    hass: HomeAssistant, source_entry: MockConfigEntry
+) -> None:
+    device = create_device(hass, source_entry, "a")
+    other_device = create_device(hass, source_entry, "b")
+    entity = create_entity(hass, source_entry, "1", device)
+    assigned = create_entity(hass, source_entry, "2")
+    entity_modification = modification_entry(
+        ModificationType.ENTITY, entity.id, {CONF_ENTITY_CATEGORY: "diagnostic"}
+    )
+    device_modification = modification_entry(
+        ModificationType.DEVICE,
+        other_device.id,
+        {CONF_ASSIGNED_ENTITIES: [assigned.id]},
+    )
+    await setup_entry(hass, entity_modification)
+    await setup_entry(hass, device_modification)
+
+    assert entity_modification.state is ConfigEntryState.LOADED
+    assert entity_modification.data[CONF_MODIFICATION_ENTRY_ID] == entity.entity_id
+    assert entity_modification.unique_id == f"entity_{entity.entity_id}"
+    assert device_modification.options[CONF_MODIFICATION_DATA] == {
+        CONF_ASSIGNED_ENTITIES: [assigned.entity_id]
+    }
+    entity_registry = er.async_get(hass)
+    assert (
+        entity_registry.async_get(entity.entity_id).entity_category
+        is EntityCategory.DIAGNOSTIC
+    )
+    assert entity_registry.async_get(assigned.entity_id).device_id == other_device.id

@@ -66,6 +66,7 @@ from .entry_handler import get_device_data, get_entity_data
 from .migration import MINOR_VERSION, VERSION
 from .utils import (
     async_get_device,
+    async_resolve_entity_id,
     get_default_config_entry_title,
     is_valid_configuration_url,
     merge_sources,
@@ -398,6 +399,7 @@ def _get_modification_schema(
 
 
 def _user_input_to_modification_data(
+    hass: HomeAssistant,
     mod_type: ModificationType,
     user_input: dict[str, Any],
     original_data: dict[str, Any],
@@ -428,7 +430,10 @@ def _user_input_to_modification_data(
         )
     ):
         modification_data[CONF_ASSIGNED_ENTITIES] = list(
-            dict.fromkeys(assigned_entities)
+            dict.fromkeys(
+                async_resolve_entity_id(hass, entity_id)
+                for entity_id in assigned_entities
+            )
         )
 
     if mod_type == ModificationType.DEVICE and (
@@ -740,6 +745,8 @@ class DeviceToolsConfigFlow(ConfigFlow, domain=DOMAIN):
             if (entity := er.async_get(self.hass).async_get(entity_id)) is None:
                 errors["base"] = "entry_not_found"
             else:
+                # The selector may return the entity registry id
+                entity_id = entity.entity_id
                 await self.async_set_unique_id(f"{ModificationType.ENTITY}_{entity_id}")
                 self._abort_if_unique_id_configured()
                 self._modification_entry_id = entity_id
@@ -778,7 +785,7 @@ class DeviceToolsConfigFlow(ConfigFlow, domain=DOMAIN):
         unmatched: list[str] = []
         if user_input is not None:
             self._modification_data = _user_input_to_modification_data(
-                self._modification_type, user_input, original_data
+                self.hass, self._modification_type, user_input, original_data
             )
             bulk_entities = _bulk_entities(user_input)
             unmatched = _apply_bulk_entities(
@@ -908,7 +915,7 @@ class OptionsFlowHandler(OptionsFlow):
                 modification_data[CONF_MERGE_DEVICE_IDS] = merge_device_ids
             else:
                 modification_data = _user_input_to_modification_data(
-                    mod_type, user_input, original_data
+                    self.hass, mod_type, user_input, original_data
                 )
                 bulk_entities = _bulk_entities(user_input)
                 unmatched = _apply_bulk_entities(

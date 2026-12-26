@@ -49,6 +49,7 @@ from .utils import (
     assigned_entities,
     async_get_device,
     async_resolve_device_id,
+    async_resolve_entity_id,
     link_identifier,
     linked_device_ids,
     merge_sources,
@@ -707,11 +708,13 @@ class ModificationEngine:
 def async_resolve_references(
     hass: HomeAssistant, config_entry: ConfigEntry[Any]
 ) -> dict[str, Any] | None:
-    """Return updated config entry data and options with resolved device ids.
+    """Return updated config entry data and options with resolved references.
 
     Devices that were split by Home Assistant 2026.8 get new ids, so references to
     the old composite device id are replaced by the id of the matching split device.
-    Returns None if nothing needs to be changed.
+    The entity selector may return entity registry ids instead of entity ids, which
+    the entity registry does not accept for updates, so they are replaced by the
+    entity id. Returns None if nothing needs to be changed.
     """
     data = dict(config_entry.data)
     options = modification_data(config_entry)
@@ -729,12 +732,34 @@ def async_resolve_references(
             return resolved
         return device_id
 
-    if modification_type(config_entry) != ModificationType.ENTITY:
+    def resolve_entity(entity_id: str) -> str:
+        if (resolved := async_resolve_entity_id(hass, entity_id)) != entity_id:
+            _LOGGER.info(
+                "Entity registry id %s referenced by modification %s was replaced "
+                "by entity id %s",
+                entity_id,
+                config_entry.title,
+                resolved,
+            )
+        return resolved
+
+    if modification_type(config_entry) == ModificationType.ENTITY:
+        data[CONF_MODIFICATION_ENTRY_ID] = resolve_entity(
+            modification_entry_id(config_entry)
+        )
+    else:
         data[CONF_MODIFICATION_ENTRY_ID] = resolve(
             modification_entry_id(config_entry),
             config_entry.entry_id
             if modification_is_custom_entry(config_entry)
             else None,
+        )
+    if CONF_ASSIGNED_ENTITIES in options:
+        options[CONF_ASSIGNED_ENTITIES] = list(
+            dict.fromkeys(
+                resolve_entity(entity_id)
+                for entity_id in assigned_entities(config_entry)
+            )
         )
     for key in (CONF_DEVICE_ID, CONF_VIA_DEVICE_ID):
         if (device_id := options.get(key)) is not None:
@@ -750,6 +775,7 @@ def async_resolve_references(
             data[CONF_MODIFICATION_ORIGINAL_DATA],
             data[CONF_MODIFICATION_ENTRY_ID],
             resolve,
+            resolve_entity,
         )
 
     if data == dict(config_entry.data) and options == modification_data(config_entry):
@@ -765,15 +791,21 @@ def _resolve_merge_sources(
     sources: dict[str, Any],
     target_id: str,
     resolve: Callable[[str], str],
+    resolve_entity: Callable[[str], str],
 ) -> dict[str, Any]:
-    """Return merged devices with resolved device ids."""
+    """Return merged devices with resolved device ids and entity ids."""
     resolved_sources: dict[str, Any] = {}
     for device_id, device_data in sources.items():
         if (resolved := resolve(device_id)) == target_id:
             continue
         resolved_sources.setdefault(resolved, {CONF_ENTITIES: {}})[
             CONF_ENTITIES
-        ].update(device_data.get(CONF_ENTITIES, {}))
+        ].update(
+            {
+                resolve_entity(entity_id): entity_data
+                for entity_id, entity_data in device_data.get(CONF_ENTITIES, {}).items()
+            }
+        )
     return resolved_sources
 
 

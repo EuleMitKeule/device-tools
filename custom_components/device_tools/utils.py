@@ -149,6 +149,18 @@ def async_get_device(hass: HomeAssistant, device_id: str) -> dr.AnyDeviceEntry |
 
 
 @callback
+def async_resolve_entity_id(hass: HomeAssistant, entity_id: str) -> str:
+    """Return the entity id of an entity referenced by entity id or registry id.
+
+    The entity selector accepts entity registry ids as well, but the entity
+    registry only updates entities by entity id. Unknown ids are returned as is.
+    """
+    if (entity := er.async_get(hass).async_get(entity_id)) is None:
+        return entity_id
+    return entity.entity_id
+
+
+@callback
 def async_resolve_device_id(
     hass: HomeAssistant,
     device_id: str | None,
