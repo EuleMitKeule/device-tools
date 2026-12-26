@@ -83,8 +83,14 @@ class OriginalDataStore:
 
     @callback
     def async_rename(self, kind: str, old_target_id: str, new_target_id: str) -> None:
-        """Move the original values of a renamed entity."""
+        """Move the original values of a renamed entity.
+
+        Values already stored for the new id are kept.
+        """
         if (values := self._data[kind].pop(old_target_id, None)) is None:
             return
-        self._data[kind][new_target_id] = values
+        self._data[kind][new_target_id] = {
+            **values,
+            **self._data[kind].get(new_target_id, {}),
+        }
         self._async_schedule_save()

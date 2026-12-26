@@ -18,6 +18,9 @@ CONF_MODIFICATION_IS_CUSTOM_ENTRY = "modification_is_custom_entry"
 CONF_MODIFICATION_ENTRY_NAME = "modification_entry_name"
 CONF_MODIFICATION_DATA = "modification_data"
 CONF_MODIFICATION_ORIGINAL_DATA = "modification_original_data"
+# Entity registry ids of the referenced entities by entity id. They identify an
+# entity across entity id changes Device Tools did not notice.
+CONF_ENTITY_REGISTRY_IDS = "entity_registry_ids"
 
 CONF_MANUFACTURER = "manufacturer"
 CONF_MODEL = "model"

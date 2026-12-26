@@ -42,7 +42,7 @@ from .utils import (
 _LOGGER = logging.getLogger(__name__)
 
 VERSION = 2
-MINOR_VERSION = 1
+MINOR_VERSION = 2
 
 V1_ATTRIBUTES = [
     CONF_MANUFACTURER,
@@ -70,6 +70,10 @@ async def async_migrate_entry(
             return False
     elif config_entry.minor_version < 1:
         _migrate_v2_0(hass, config_entry)
+
+    # 2.2 stores the entity registry ids of referenced entities, which happens
+    # whenever a modification is set up
+    hass.config_entries.async_update_entry(config_entry, minor_version=MINOR_VERSION)
 
     _LOGGER.info(
         "Migrated modification %s to version %s.%s",

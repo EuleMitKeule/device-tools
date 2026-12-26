@@ -15,6 +15,7 @@ from .const import (
     CONF_ASSIGNED_ENTITIES,
     CONF_CONNECTIONS,
     CONF_ENTITIES,
+    CONF_ENTITY_REGISTRY_IDS,
     CONF_LINKED_DEVICE_IDS,
     CONF_MODIFICATION_DATA,
     CONF_MODIFICATION_ENTRY_ID,
@@ -91,6 +92,11 @@ def merge_sources(config_entry: ConfigEntry[Any]) -> dict[str, list[str]]:
 def assigned_entities(config_entry: ConfigEntry[Any]) -> list[str]:
     """Return the entity ids assigned to the device of a device modification."""
     return list(modification_data(config_entry).get(CONF_ASSIGNED_ENTITIES, []))
+
+
+def entity_registry_ids(config_entry: ConfigEntry[Any]) -> dict[str, str]:
+    """Return the stored entity registry ids of the referenced entities."""
+    return dict(config_entry.data.get(CONF_ENTITY_REGISTRY_IDS, {}))
 
 
 def linked_device_ids(config_entry: ConfigEntry[Any]) -> list[str]:
