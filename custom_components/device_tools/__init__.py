@@ -12,7 +12,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from .const import CONF_MODIFICATION_ENTRY_ID, CONF_MODIFICATION_ENTRY_NAME, DOMAIN
 from .data import DATA_KEY, DeviceToolsData
-from .engine import ModificationEngine, async_resolve_references
+from .engine import ModificationEngine
 from .migration import async_migrate_entry
 from .original_data_store import OriginalDataStore
 from .utils import (
@@ -50,9 +50,6 @@ async def async_setup_entry(
         config_entry.options,
     )
 
-    if (updates := async_resolve_references(hass, config_entry)) is not None:
-        hass.config_entries.async_update_entry(config_entry, **updates)
-
     if modification_is_custom_entry(config_entry):
         _async_setup_custom_device(hass, config_entry)
 
@@ -65,8 +62,12 @@ async def async_setup_entry(
 
 async def update_listener(hass: HomeAssistant, config_entry: ConfigEntry[Any]) -> None:
     """Handle a modification being changed."""
+    engine = hass.data[DATA_KEY].engine
+    if engine.async_update_references(config_entry):
+        # The update listener is called again for the resolved references
+        return
     _LOGGER.debug("Updating modification %s", config_entry.title)
-    hass.data[DATA_KEY].engine.async_on_entry_updated(config_entry)
+    engine.async_on_entry_updated(config_entry)
 
 
 async def async_unload_entry(

@@ -192,6 +192,46 @@ async def test_entity_flow(hass: HomeAssistant, source_entry: MockConfigEntry) -
     assert er.async_get(hass).async_get(entity.entity_id).device_id == device.id
 
 
+async def test_flows_store_entity_ids(
+    hass: HomeAssistant, source_entry: MockConfigEntry
+) -> None:
+    device = create_device(hass, source_entry, "a")
+    entity = create_entity(hass, source_entry, "1")
+    assigned = create_entity(hass, source_entry, "2")
+
+    flow_id = await _start(hass, "entity")
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_MODIFICATION_ENTRY_ID: entity.id}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        flow_id,
+        {CONF_ENTITY_ATTRIBUTES: {CONF_DEVICE_ID: device.id}},
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_MODIFICATION_ENTRY_ID] == entity.entity_id
+    assert result["result"].unique_id == f"entity_{entity.entity_id}"
+    assert er.async_get(hass).async_get(entity.entity_id).device_id == device.id
+
+    flow_id = await _start(hass, "device")
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_MODIFICATION_ENTRY_ID: device.id}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        flow_id,
+        {
+            CONF_DEVICE_ATTRIBUTES: {},
+            CONF_ENTITY_ASSIGNMENT: {CONF_ASSIGNED_ENTITIES: [assigned.id]},
+        },
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["options"] == {
+        CONF_MODIFICATION_DATA: {CONF_ASSIGNED_ENTITIES: [assigned.entity_id]}
+    }
+    assert er.async_get(hass).async_get(assigned.entity_id).device_id == device.id
+
+
 async def test_merge_flow(hass: HomeAssistant, source_entry: MockConfigEntry) -> None:
     device = create_device(hass, source_entry, "a")
     merged_device = create_device(hass, source_entry, "merged")
@@ -265,6 +305,31 @@ async def test_device_options_flow(
     modified = dr.async_get(hass).async_get(device.id)
     assert modified.manufacturer == "Acme"
     assert modified.model == "Other"
+
+
+async def test_device_options_flow_stores_entity_ids(
+    hass: HomeAssistant, source_entry: MockConfigEntry
+) -> None:
+    device = create_device(hass, source_entry, "a")
+    entity = create_entity(hass, source_entry, "1")
+    config_entry = modification_entry(ModificationType.DEVICE, device.id)
+    await setup_entry(hass, config_entry)
+
+    result = await hass.config_entries.options.async_init(config_entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {
+            CONF_DEVICE_ATTRIBUTES: {},
+            CONF_ENTITY_ASSIGNMENT: {CONF_ASSIGNED_ENTITIES: [entity.id]},
+        },
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert config_entry.options == {
+        CONF_MODIFICATION_DATA: {CONF_ASSIGNED_ENTITIES: [entity.entity_id]}
+    }
+    assert config_entry.data["entity_registry_ids"] == {entity.entity_id: entity.id}
+    assert er.async_get(hass).async_get(entity.entity_id).device_id == device.id
 
 
 async def test_merge_options_flow(

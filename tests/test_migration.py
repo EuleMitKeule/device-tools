@@ -12,6 +12,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.device_tools.const import (
     CONF_ASSIGNED_ENTITIES,
     CONF_DEVICE_ID,
+    CONF_ENTITY_REGISTRY_IDS,
     CONF_MANUFACTURER,
     CONF_MODEL,
     CONF_MODIFICATION_DATA,
@@ -29,7 +30,7 @@ from custom_components.device_tools.original_data_store import (
     KIND_ENTITIES,
 )
 
-from .conftest import create_device, create_entity
+from .conftest import create_device, create_entity, modification_entry
 
 
 def v1_entry(**device_modification: Any) -> MockConfigEntry:
@@ -85,7 +86,7 @@ async def test_v1_device(hass: HomeAssistant, source_entry: MockConfigEntry) -> 
     await setup_migrated(hass, config_entry)
 
     assert config_entry.state is ConfigEntryState.LOADED
-    assert (config_entry.version, config_entry.minor_version) == (2, 1)
+    assert (config_entry.version, config_entry.minor_version) == (2, 2)
     assert config_entry.title == "My modification"
     assert config_entry.unique_id == f"device_{device.id}"
     assert config_entry.data == {
@@ -94,6 +95,10 @@ async def test_v1_device(hass: HomeAssistant, source_entry: MockConfigEntry) -> 
         CONF_MODIFICATION_ENTRY_NAME: "a",
         CONF_MODIFICATION_IS_CUSTOM_ENTRY: False,
         CONF_MODIFICATION_ORIGINAL_DATA: {},
+        CONF_ENTITY_REGISTRY_IDS: {
+            moved_entity.entity_id: moved_entity.id,
+            other_entity.entity_id: other_entity.id,
+        },
     }
     assert config_entry.options == {
         CONF_MODIFICATION_DATA: {
@@ -246,7 +251,7 @@ async def test_v2_0_device(hass: HomeAssistant, source_entry: MockConfigEntry) -
     )
     await setup_migrated(hass, config_entry)
 
-    assert config_entry.minor_version == 1
+    assert config_entry.minor_version == 2
     assert config_entry.data[CONF_MODIFICATION_ORIGINAL_DATA] == {}
     assert config_entry.options == {
         CONF_MODIFICATION_DATA: {CONF_MANUFACTURER: "Changed"}
@@ -297,3 +302,72 @@ async def test_v2_0_merge(hass: HomeAssistant, source_entry: MockConfigEntry) ->
     assert await hass.config_entries.async_unload(config_entry.entry_id)
     await hass.async_block_till_done()
     assert er.async_get(hass).async_get(entity.entity_id).device_id == merged_device.id
+
+
+async def test_v2_1_stores_entity_registry_ids(
+    hass: HomeAssistant, source_entry: MockConfigEntry
+) -> None:
+    device = create_device(hass, source_entry, "a")
+    target = create_device(hass, source_entry, "target")
+    source = create_device(hass, source_entry, "source")
+    entity = create_entity(hass, source_entry, "1")
+    assigned = create_entity(hass, source_entry, "2")
+    merged = create_entity(hass, source_entry, "3", source)
+    entity_modification = modification_entry(
+        ModificationType.ENTITY,
+        entity.entity_id,
+        {CONF_DEVICE_ID: device.id},
+        minor_version=1,
+    )
+    device_modification = modification_entry(
+        ModificationType.DEVICE,
+        device.id,
+        {CONF_ASSIGNED_ENTITIES: [assigned.entity_id, "sensor.missing"]},
+        minor_version=1,
+    )
+    merge_modification = modification_entry(
+        ModificationType.MERGE,
+        target.id,
+        original_data={source.id: {"entities": {merged.entity_id: {}}}},
+        minor_version=1,
+    )
+    for config_entry in (entity_modification, device_modification, merge_modification):
+        await setup_migrated(hass, config_entry)
+        assert config_entry.state is ConfigEntryState.LOADED
+        assert (config_entry.version, config_entry.minor_version) == (2, 2)
+
+    assert entity_modification.data[CONF_ENTITY_REGISTRY_IDS] == {
+        entity.entity_id: entity.id
+    }
+    assert device_modification.data[CONF_ENTITY_REGISTRY_IDS] == {
+        assigned.entity_id: assigned.id
+    }
+    assert merge_modification.data[CONF_ENTITY_REGISTRY_IDS] == {
+        merged.entity_id: merged.id
+    }
+    entity_registry = er.async_get(hass)
+    assert entity_registry.async_get(entity.entity_id).device_id == device.id
+    assert entity_registry.async_get(assigned.entity_id).device_id == device.id
+    assert entity_registry.async_get(merged.entity_id).device_id == target.id
+
+
+async def test_v2_1_entity_registry_id_reference(
+    hass: HomeAssistant, source_entry: MockConfigEntry
+) -> None:
+    """A 2.1 modification which failed to set up because of an entity registry id is repaired."""
+    device = create_device(hass, source_entry, "a")
+    entity = create_entity(hass, source_entry, "1")
+    config_entry = modification_entry(
+        ModificationType.ENTITY,
+        entity.id,
+        {CONF_DEVICE_ID: device.id},
+        minor_version=1,
+    )
+    await setup_migrated(hass, config_entry)
+
+    assert config_entry.state is ConfigEntryState.LOADED
+    assert config_entry.minor_version == 2
+    assert config_entry.unique_id == f"entity_{entity.entity_id}"
+    assert config_entry.data[CONF_MODIFICATION_ENTRY_ID] == entity.entity_id
+    assert config_entry.data[CONF_ENTITY_REGISTRY_IDS] == {entity.entity_id: entity.id}
+    assert er.async_get(hass).async_get(entity.entity_id).device_id == device.id

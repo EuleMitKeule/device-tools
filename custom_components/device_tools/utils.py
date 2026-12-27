@@ -15,6 +15,7 @@ from .const import (
     CONF_ASSIGNED_ENTITIES,
     CONF_CONNECTIONS,
     CONF_ENTITIES,
+    CONF_ENTITY_REGISTRY_IDS,
     CONF_LINKED_DEVICE_IDS,
     CONF_MODIFICATION_DATA,
     CONF_MODIFICATION_ENTRY_ID,
@@ -93,6 +94,11 @@ def assigned_entities(config_entry: ConfigEntry[Any]) -> list[str]:
     return list(modification_data(config_entry).get(CONF_ASSIGNED_ENTITIES, []))
 
 
+def entity_registry_ids(config_entry: ConfigEntry[Any]) -> dict[str, str]:
+    """Return the stored entity registry ids of the referenced entities."""
+    return dict(config_entry.data.get(CONF_ENTITY_REGISTRY_IDS, {}))
+
+
 def linked_device_ids(config_entry: ConfigEntry[Any]) -> list[str]:
     """Return the device ids linked to the device of a device modification."""
     return list(modification_data(config_entry).get(CONF_LINKED_DEVICE_IDS, []))
@@ -146,6 +152,18 @@ def normalize_connection(connection_type: str, value: str) -> tuple[str, str] | 
 def async_get_device(hass: HomeAssistant, device_id: str) -> dr.AnyDeviceEntry | None:
     """Return a registered device, ignoring pre-2026.8 composite device ids."""
     return dr.async_get(hass).async_get(device_id, include_composite_devices=False)
+
+
+@callback
+def async_resolve_entity_id(hass: HomeAssistant, entity_id: str) -> str:
+    """Return the entity id of an entity referenced by entity id or registry id.
+
+    The entity selector accepts entity registry ids as well, but the entity
+    registry only updates entities by entity id. Unknown ids are returned as is.
+    """
+    if (entity := er.async_get(hass).async_get(entity_id)) is None:
+        return entity_id
+    return entity.entity_id
 
 
 @callback

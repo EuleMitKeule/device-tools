@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 import logging
 from typing import Any
 
@@ -21,6 +22,7 @@ from .const import (
     CONF_DEVICE_ID,
     CONF_ENTITIES,
     CONF_ENTITY_CATEGORY,
+    CONF_ENTITY_REGISTRY_IDS,
     CONF_ENTRY_TYPE,
     CONF_IDENTIFIERS,
     CONF_LINKED_DEVICE_IDS,
@@ -49,6 +51,7 @@ from .utils import (
     assigned_entities,
     async_get_device,
     async_resolve_device_id,
+    entity_registry_ids,
     link_identifier,
     linked_device_ids,
     merge_sources,
@@ -180,6 +183,8 @@ class ModificationEngine:
     def async_on_entry_loaded(self, config_entry: ConfigEntry[Any]) -> None:
         """Start applying a modification."""
         self._async_discover_merge_entities(config_entry)
+        # Also stores the entity registry ids of discovered entities
+        self.async_update_references(config_entry)
         self._config_entries[config_entry.entry_id] = config_entry
         self._targets[config_entry.entry_id] = self.get_targets(config_entry)
         self._async_reconcile_targets(
@@ -267,6 +272,32 @@ class ModificationEngine:
                 data=data,
                 options={**config_entry.options, CONF_MODIFICATION_DATA: options},
             )
+
+    @callback
+    def async_update_references(
+        self, config_entry: ConfigEntry[Any], **fields: Any
+    ) -> bool:
+        """Resolve the references of a modification and save them with other fields.
+
+        Returns whether the config entry was changed.
+        """
+        if (resolved := async_resolve_references(self._hass, config_entry)) is not None:
+            for old_entity_id, entity_id in resolved.renamed_entities.items():
+                self._async_move_entity(old_entity_id, entity_id)
+            fields = {**resolved.fields, **fields}
+        if not fields:
+            return False
+        return self._hass.config_entries.async_update_entry(config_entry, **fields)
+
+    @callback
+    def _async_move_entity(self, old_entity_id: str, entity_id: str) -> None:
+        """Move the handler and original values of an entity to its new entity id."""
+        handler = self._entity_handlers.pop(old_entity_id, None)
+        if handler is None or entity_id in self._entity_handlers:
+            self._store.async_rename(KIND_ENTITIES, old_entity_id, entity_id)
+            return
+        handler.async_rename(entity_id)
+        self._entity_handlers[entity_id] = handler
 
     def get_config_entries(self) -> list[ConfigEntry[Any]]:
         """Return all loaded modifications."""
@@ -449,8 +480,10 @@ class ModificationEngine:
             case {"action": "create"}:
                 self._async_discover_merge_entity(entity_id)
                 self._async_on_reference_changed(entity_id=entity_id)
+                self._async_update_entity_references()
             case {"action": "remove"}:
                 self._async_on_entity_removed(entity_id)
+                self._async_update_entity_references()
 
     @callback
     def _async_on_device_registry_updated(
@@ -472,11 +505,7 @@ class ModificationEngine:
     @callback
     def _async_on_entity_renamed(self, old_entity_id: str, entity_id: str) -> None:
         """Follow an entity id change in all modifications."""
-        if (handler := self._entity_handlers.pop(old_entity_id, None)) is not None:
-            handler.async_rename(entity_id)
-            self._entity_handlers[entity_id] = handler
-        else:
-            self._store.async_rename(KIND_ENTITIES, old_entity_id, entity_id)
+        self._async_move_entity(old_entity_id, entity_id)
 
         for config_entry_id, (entity_ids, device_ids) in self._targets.items():
             if old_entity_id in entity_ids:
@@ -495,6 +524,16 @@ class ModificationEngine:
                 config_entry.title,
             )
             self._hass.config_entries.async_update_entry(config_entry, **data)
+
+    @callback
+    def _async_update_entity_references(self) -> None:
+        """Resolve the entity references of all loaded modifications again.
+
+        This keeps the stored entity registry ids in line with the entities which
+        have the referenced entity ids, after an entity was created or removed.
+        """
+        for config_entry in list(self._config_entries.values()):
+            self.async_update_references(config_entry)
 
     @callback
     def _async_on_entity_removed(self, entity_id: str) -> None:
@@ -703,18 +742,38 @@ class ModificationEngine:
         }
 
 
+@dataclass(slots=True)
+class ResolvedReferences:
+    """Config entry fields of a modification with resolved references."""
+
+    fields: dict[str, Any]
+    renamed_entities: dict[str, str]
+
+
 @callback
 def async_resolve_references(
     hass: HomeAssistant, config_entry: ConfigEntry[Any]
-) -> dict[str, Any] | None:
-    """Return updated config entry data and options with resolved device ids.
+) -> ResolvedReferences | None:
+    """Return updated config entry fields with resolved references.
 
     Devices that were split by Home Assistant 2026.8 get new ids, so references to
     the old composite device id are replaced by the id of the matching split device.
-    Returns None if nothing needs to be changed.
+
+    Entities are referenced by entity id, and their entity registry id is stored
+    alongside. The entity id takes precedence, as users give a replacement entity
+    the entity id of the entity it replaces. Only if no entity has the entity id,
+    the entity having the stored registry id is referenced instead, as it got
+    another entity id Device Tools did not notice, e.g. while it was not loaded.
+    The registry id of a removed entity is kept, as it is restored with it. The
+    entity selector may also return entity registry ids instead of entity ids,
+    which the entity registry does not accept for updates, so they are replaced by
+    the entity id. Returns None if nothing needs to be changed.
     """
     data = dict(config_entry.data)
     options = modification_data(config_entry)
+    entity_registry = er.async_get(hass)
+    stored_registry_ids = entity_registry_ids(config_entry)
+    renamed_entities: dict[str, str] = {}
 
     def resolve(device_id: str, owner_config_entry_id: str | None = None) -> str:
         resolved = async_resolve_device_id(hass, device_id, owner_config_entry_id)
@@ -729,12 +788,39 @@ def async_resolve_references(
             return resolved
         return device_id
 
-    if modification_type(config_entry) != ModificationType.ENTITY:
+    def resolve_entity(entity_id: str) -> str:
+        entity = entity_registry.async_get(entity_id)
+        if entity is None and (registry_id := stored_registry_ids.get(entity_id)):
+            entity = entity_registry.async_get(registry_id)
+        resolved = entity_id if entity is None else entity.entity_id
+        if resolved != entity_id:
+            _LOGGER.info(
+                "Entity %s referenced by modification %s is now %s",
+                entity_id,
+                config_entry.title,
+                resolved,
+            )
+            renamed_entities[entity_id] = resolved
+        return resolved
+
+    mod_type = modification_type(config_entry)
+    if mod_type == ModificationType.ENTITY:
+        data[CONF_MODIFICATION_ENTRY_ID] = resolve_entity(
+            modification_entry_id(config_entry)
+        )
+    else:
         data[CONF_MODIFICATION_ENTRY_ID] = resolve(
             modification_entry_id(config_entry),
             config_entry.entry_id
             if modification_is_custom_entry(config_entry)
             else None,
+        )
+    if CONF_ASSIGNED_ENTITIES in options:
+        options[CONF_ASSIGNED_ENTITIES] = list(
+            dict.fromkeys(
+                resolve_entity(entity_id)
+                for entity_id in assigned_entities(config_entry)
+            )
         )
     for key in (CONF_DEVICE_ID, CONF_VIA_DEVICE_ID):
         if (device_id := options.get(key)) is not None:
@@ -745,35 +831,89 @@ def async_resolve_references(
                 resolve(device_id) for device_id in linked_device_ids(config_entry)
             )
         )
-    if modification_type(config_entry) == ModificationType.MERGE:
+    if mod_type == ModificationType.MERGE:
         data[CONF_MODIFICATION_ORIGINAL_DATA] = _resolve_merge_sources(
             data[CONF_MODIFICATION_ORIGINAL_DATA],
             data[CONF_MODIFICATION_ENTRY_ID],
             resolve,
+            resolve_entity,
         )
 
-    if data == dict(config_entry.data) and options == modification_data(config_entry):
+    registry_ids: dict[str, str] = {}
+    for entity_id in _referenced_entity_ids(mod_type, data, options):
+        if (entity := entity_registry.async_get(entity_id)) is not None:
+            registry_ids[entity_id] = entity.id
+        elif (registry_id := stored_registry_ids.get(entity_id)) is not None:
+            # Keep it, as a removed entity keeps its registry id when it is restored
+            registry_ids[entity_id] = registry_id
+    data[CONF_ENTITY_REGISTRY_IDS] = registry_ids
+
+    unique_id = f"{mod_type}_{data[CONF_MODIFICATION_ENTRY_ID]}"
+    if unique_id != config_entry.unique_id and (
+        other := hass.config_entries.async_entry_for_domain_unique_id(DOMAIN, unique_id)
+    ):
+        _LOGGER.warning(
+            "Modification %s targets the same %s as modification %s",
+            config_entry.title,
+            mod_type,
+            other.title,
+        )
+        unique_id = config_entry.unique_id
+
+    if (
+        data == dict(config_entry.data)
+        and options == modification_data(config_entry)
+        and unique_id == config_entry.unique_id
+    ):
         return None
-    return {
-        "data": data,
-        "options": {**config_entry.options, CONF_MODIFICATION_DATA: options},
-        "unique_id": f"{modification_type(config_entry)}_{data[CONF_MODIFICATION_ENTRY_ID]}",
-    }
+    return ResolvedReferences(
+        fields={
+            "data": data,
+            "options": {**config_entry.options, CONF_MODIFICATION_DATA: options},
+            "unique_id": unique_id,
+        },
+        renamed_entities=renamed_entities,
+    )
+
+
+def _referenced_entity_ids(
+    mod_type: ModificationType, data: dict[str, Any], options: dict[str, Any]
+) -> list[str]:
+    """Return the entity ids referenced by config entry data and options."""
+    match mod_type:
+        case ModificationType.ENTITY:
+            return [data[CONF_MODIFICATION_ENTRY_ID]]
+        case ModificationType.DEVICE:
+            return list(options.get(CONF_ASSIGNED_ENTITIES, []))
+        case ModificationType.MERGE:
+            return list(
+                dict.fromkeys(
+                    entity_id
+                    for device_data in data[CONF_MODIFICATION_ORIGINAL_DATA].values()
+                    for entity_id in device_data.get(CONF_ENTITIES, {})
+                )
+            )
 
 
 def _resolve_merge_sources(
     sources: dict[str, Any],
     target_id: str,
     resolve: Callable[[str], str],
+    resolve_entity: Callable[[str], str],
 ) -> dict[str, Any]:
-    """Return merged devices with resolved device ids."""
+    """Return merged devices with resolved device ids and entity ids."""
     resolved_sources: dict[str, Any] = {}
     for device_id, device_data in sources.items():
         if (resolved := resolve(device_id)) == target_id:
             continue
         resolved_sources.setdefault(resolved, {CONF_ENTITIES: {}})[
             CONF_ENTITIES
-        ].update(device_data.get(CONF_ENTITIES, {}))
+        ].update(
+            {
+                resolve_entity(entity_id): entity_data
+                for entity_id, entity_data in device_data.get(CONF_ENTITIES, {}).items()
+            }
+        )
     return resolved_sources
 
 
@@ -827,13 +967,14 @@ def _rename_entity(
     config_entry: ConfigEntry[Any], old_entity_id: str, entity_id: str
 ) -> dict[str, Any] | None:
     """Return updated config entry fields after an entity id changed."""
+    data = dict(config_entry.data)
     match modification_type(config_entry):
         case ModificationType.ENTITY if (
             modification_entry_id(config_entry) == old_entity_id
         ):
-            return {
-                "data": {**config_entry.data, CONF_MODIFICATION_ENTRY_ID: entity_id},
-                "unique_id": f"{ModificationType.ENTITY}_{entity_id}",
+            data[CONF_MODIFICATION_ENTRY_ID] = entity_id
+            fields: dict[str, Any] = {
+                "unique_id": f"{ModificationType.ENTITY}_{entity_id}"
             }
         case ModificationType.DEVICE if old_entity_id in assigned_entities(
             config_entry
@@ -843,7 +984,7 @@ def _rename_entity(
                 entity_id if assigned == old_entity_id else assigned
                 for assigned in options[CONF_ASSIGNED_ENTITIES]
             ]
-            return {
+            fields = {
                 "options": {**config_entry.options, CONF_MODIFICATION_DATA: options}
             }
         case ModificationType.MERGE if any(
@@ -851,21 +992,22 @@ def _rename_entity(
             for entity_ids in merge_sources(config_entry).values()
         ):
             sources: dict[str, Any] = config_entry.data[CONF_MODIFICATION_ORIGINAL_DATA]
-            return {
-                "data": {
-                    **config_entry.data,
-                    CONF_MODIFICATION_ORIGINAL_DATA: {
-                        device_id: {
-                            **device_data,
-                            CONF_ENTITIES: {
-                                entity_id if key == old_entity_id else key: value
-                                for key, value in device_data.get(
-                                    CONF_ENTITIES, {}
-                                ).items()
-                            },
-                        }
-                        for device_id, device_data in sources.items()
+            data[CONF_MODIFICATION_ORIGINAL_DATA] = {
+                device_id: {
+                    **device_data,
+                    CONF_ENTITIES: {
+                        entity_id if key == old_entity_id else key: value
+                        for key, value in device_data.get(CONF_ENTITIES, {}).items()
                     },
                 }
+                for device_id, device_data in sources.items()
             }
-    return None
+            fields = {}
+        case _:
+            return None
+
+    registry_ids = entity_registry_ids(config_entry)
+    if (registry_id := registry_ids.pop(old_entity_id, None)) is not None:
+        registry_ids[entity_id] = registry_id
+        data[CONF_ENTITY_REGISTRY_IDS] = registry_ids
+    return {"data": data, **fields}

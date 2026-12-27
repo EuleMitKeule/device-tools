@@ -11,6 +11,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.device_tools.const import (
+    CONF_ENTITY_REGISTRY_IDS,
     CONF_MODIFICATION_DATA,
     CONF_MODIFICATION_ENTRY_ID,
     CONF_MODIFICATION_ENTRY_NAME,
@@ -80,12 +81,17 @@ def modification_entry(
     original_data: dict[str, Any] | None = None,
     is_custom_entry: bool = False,
     name: str = "Test",
+    entity_registry_ids: dict[str, str] | None = None,
+    minor_version: int = 2,
 ) -> MockConfigEntry:
     """Return the config entry of a modification."""
+    data: dict[str, Any] = {}
+    if entity_registry_ids is not None:
+        data[CONF_ENTITY_REGISTRY_IDS] = entity_registry_ids
     return MockConfigEntry(
         domain=DOMAIN,
         version=2,
-        minor_version=1,
+        minor_version=minor_version,
         title=f"{modification_type.friendly_name}: {name}",
         unique_id=f"{modification_type}_{modification_entry_id}",
         data={
@@ -94,6 +100,7 @@ def modification_entry(
             CONF_MODIFICATION_ENTRY_NAME: name,
             CONF_MODIFICATION_IS_CUSTOM_ENTRY: is_custom_entry,
             CONF_MODIFICATION_ORIGINAL_DATA: original_data or {},
+            **data,
         },
         options={CONF_MODIFICATION_DATA: modification_data or {}},
     )

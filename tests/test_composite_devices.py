@@ -21,9 +21,11 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.device_tools.const import (
     CONF_ASSIGNED_ENTITIES,
     CONF_DEVICE_ID,
+    CONF_ENTITY_REGISTRY_IDS,
     CONF_MANUFACTURER,
     CONF_MODIFICATION_DATA,
     CONF_MODIFICATION_ENTRY_ID,
+    CONF_MODIFICATION_ORIGINAL_DATA,
     DOMAIN,
     ModificationType,
 )
@@ -321,3 +323,48 @@ async def test_split_device_of_v1_modification(
     entity_registry = er.async_get(hass)
     assert entity_registry.async_get("sensor.moved").device_id == device_id
     assert entity_registry.async_get("sensor.merged").device_id == custom_device_id
+
+
+async def test_split_merged_device(
+    hass: HomeAssistant, hass_storage: dict[str, Any]
+) -> None:
+    """Entities of a split merged device are discovered when the merge is loaded."""
+    source_entry = MockConfigEntry(domain=SOURCE_DOMAIN)
+    source_entry.add_to_hass(hass)
+    config_entry = modification_entry(
+        ModificationType.MERGE,
+        "target",
+        original_data={"composite": {"entities": {}}},
+    )
+    config_entry.add_to_hass(hass)
+    await _load_registries(
+        hass,
+        hass_storage,
+        [
+            _device("target", [source_entry.entry_id], [[SOURCE_DOMAIN, "t"]]),
+            _device(
+                "composite",
+                [source_entry.entry_id, config_entry.entry_id],
+                [[SOURCE_DOMAIN, "a"]],
+            ),
+        ],
+        [_entity("sensor.merged", source_entry.entry_id, "composite")],
+    )
+    split_id = next(
+        device.id
+        for device in dr.async_get(hass).async_get_devices_for_composite_device_id(
+            "composite"
+        )
+        if device.config_entry_id == source_entry.entry_id
+    )
+
+    assert await async_setup_component(hass, DOMAIN, {})
+    await hass.async_block_till_done()
+
+    assert config_entry.data[CONF_MODIFICATION_ORIGINAL_DATA] == {
+        split_id: {"entities": {"sensor.merged": {}}}
+    }
+    assert config_entry.data[CONF_ENTITY_REGISTRY_IDS] == {
+        "sensor.merged": "id_sensor.merged"
+    }
+    assert er.async_get(hass).async_get("sensor.merged").device_id == "target"
