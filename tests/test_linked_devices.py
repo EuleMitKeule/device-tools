@@ -574,6 +574,37 @@ async def test_identifiers_with_more_than_two_values_are_kept(
     assert _identifiers(hass, bridge.id) == {bridge_identifier}
 
 
+async def test_modifying_device_with_identifier_of_more_than_two_values(
+    hass: HomeAssistant,
+) -> None:
+    """A device whose identifier is not a pair, like the HomeKit bridge, can be modified."""
+    bridge = create_device(hass, _source(hass, "homekit", "Bridge"), "bridge")
+    bridge_identifier = (
+        "homekit",
+        "8090a4fa2d91dfdea93887c57130fb47",
+        "homekit.bridge",
+    )
+    dr.async_get(hass).async_update_device(
+        bridge.id,
+        new_identifiers={bridge_identifier},  # type: ignore[arg-type]
+    )
+    config_entry = modification_entry(
+        ModificationType.DEVICE, bridge.id, {CONF_MANUFACTURER: "Changed"}
+    )
+
+    await setup_entry(hass, config_entry)
+
+    assert config_entry.state is config_entries.ConfigEntryState.LOADED
+    device = dr.async_get(hass).async_get(bridge.id)
+    assert device is not None
+    assert device.manufacturer == "Changed"
+    assert _identifiers(hass, bridge.id) == {bridge_identifier}
+
+    assert await hass.config_entries.async_unload(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert _identifiers(hass, bridge.id) == {bridge_identifier}
+
+
 async def test_removing_modification_that_is_not_loaded(
     hass: HomeAssistant, source_entry: MockConfigEntry
 ) -> None:
