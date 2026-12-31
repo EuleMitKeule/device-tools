@@ -296,7 +296,9 @@ def _encode(key: str, value: Any) -> Any:
     if key in (CONF_ENTITY_CATEGORY, CONF_ENTRY_TYPE) and value is not None:
         return str(value)
     if key in (CONF_IDENTIFIERS, CONF_CONNECTIONS):
-        return sorted([str(domain), str(item_id)] for domain, item_id in value)
+        # Identifiers of other integrations are not always pairs, e.g. HomeKit
+        # adds a third value to the identifier of its bridge.
+        return sorted([str(part) for part in item] for item in value)
     return value
 
 
@@ -309,5 +311,5 @@ def _decode(key: str, value: Any) -> Any:
     if key == CONF_ENTRY_TYPE:
         return dr.DeviceEntryType(value)
     if key in (CONF_IDENTIFIERS, CONF_CONNECTIONS):
-        return {(domain, item_id) for domain, item_id in value}
+        return {tuple(item) for item in value}
     return value
